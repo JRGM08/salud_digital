@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urgencias Psiquiatría · Guía rápida</title>
+<meta name="description" content="Guía rápida de urgencias psiquiátricas: criterios, posología, escalas y checklists.">
+<meta name="theme-color" content="#2f5d8a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Urg. Psiq.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+  :root {
+    --bg:#f5f4f0; --card:#fff; --ink:#1d2330; --muted:#667085; --line:#e2e0d9; --soft:#f0efea;
+    --accent:#2f5d8a; --accent-soft:#e5edf6;
+    --ok:#1e7a4c; --ok-soft:#e2f3e9; --warn:#a86a00; --warn-soft:#fdf2dc; --bad:#b42318; --bad-soft:#fde8e6;
+    --c-afectivo:#6941c6; --c-psicosis:#c4320a; --c-ansiedad:#0e7090; --c-organico:#4d7c0f; --c-sustancias:#a15c07;
+    --c-personalidad:#c11574; --c-tca:#3e4784; --c-urgencia:#b42318;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#14161b; --card:#1d2027; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2e323b; --soft:#252932;
+      --accent:#7aa7d6; --accent-soft:#1f2d3d; --ok:#5cc28d; --ok-soft:#173226; --warn:#e0a63a; --warn-soft:#3a2d12;
+      --bad:#f07a6e; --bad-soft:#3d1a17;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#14161b; --card:#1d2027; --ink:#e7e9ee; --muted:#9aa3b2; --line:#2e323b; --soft:#252932;
+    --accent:#7aa7d6; --accent-soft:#1f2d3d; --ok:#5cc28d; --ok-soft:#173226; --warn:#e0a63a; --warn-soft:#3a2d12;
+    --bad:#f07a6e; --bad-soft:#3d1a17;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:var(--accent); }
+  header { position:sticky; top:0; z-index:10; background:var(--card); border-bottom:1px solid var(--line); }
+  .hin { max-width:1200px; margin:0 auto; padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .brand { font-weight:700; font-size:1.05rem; margin-right:auto; }
+  .brand small { font-weight:400; color:var(--muted); margin-left:6px; }
+  .tabs { display:flex; gap:4px; background:var(--soft); padding:3px; border-radius:10px; }
+  .tabs button { border:0; background:transparent; padding:7px 14px; border-radius:8px; font:inherit; font-weight:600; color:var(--muted); cursor:pointer; }
+  .tabs button.on { background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(0,0,0,.08); }
+  .phones { display:flex; gap:6px; flex-wrap:wrap; font-size:.8rem; }
+  .phones a { text-decoration:none; background:var(--bad-soft); color:var(--bad); padding:3px 9px; border-radius:999px; font-weight:700; }
+  .icon-btn { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:8px; padding:6px 9px; cursor:pointer; font:inherit; }
+
+  main { max-width:1200px; margin:0 auto; padding:16px; }
+  .layout { display:grid; grid-template-columns:260px 1fr; gap:16px; align-items:start; }
+  nav.side { position:sticky; top:70px; max-height:calc(100vh - 86px); overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; }
+  nav.side input { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:var(--bg); color:var(--ink); margin-bottom:8px; }
+  .grp { font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; margin:10px 6px 4px; }
+  .nav-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left; border:0; background:transparent; padding:7px 8px; border-radius:7px; font:inherit; color:var(--ink); cursor:pointer; }
+  .nav-item:hover { background:var(--soft); }
+  .nav-item.on { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+  .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .mobile-pick { display:none; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; }
+  .case-head { display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; }
+  .case-head h1 { font-size:1.45rem; margin:0; line-height:1.2; }
+  .chip { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 9px; border-radius:999px; color:#fff; text-transform:uppercase; letter-spacing:.04em; }
+  .flash { font-size:1.02rem; margin:8px 0 0; padding:10px 12px; background:var(--accent-soft); border-radius:8px; font-weight:600; }
+  .status { margin-left:auto; padding:6px 12px; border-radius:8px; font-weight:700; font-size:.88rem; white-space:nowrap; }
+  .status.ok { background:var(--ok-soft); color:var(--ok); }
+  .status.no { background:var(--soft); color:var(--muted); }
+  .alerts { margin:12px 0 0; padding:10px 14px 10px 14px; background:var(--bad-soft); border-radius:8px; }
+  .alerts b { color:var(--bad); }
+  .alerts ul { margin:4px 0 0; padding-left:18px; }
+
+  .block { border:1px solid var(--line); border-radius:10px; margin-top:10px; overflow:hidden; }
+  .block-h { display:flex; gap:10px; align-items:center; padding:9px 12px; background:var(--soft); }
+  .block-h .k { font-weight:800; width:26px; height:26px; border-radius:6px; background:var(--card); display:grid; place-items:center; flex-shrink:0; border:1px solid var(--line); }
+  .block-h .bt { flex:1; font-weight:600; font-size:.93rem; }
+  .block-h .cnt { font-size:.8rem; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--card); color:var(--muted); white-space:nowrap; }
+  .block.done .block-h { background:var(--ok-soft); }
+  .block.done .block-h .k { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .block.done .cnt { color:var(--ok); }
+  .crit { display:flex; gap:10px; padding:7px 12px; border-top:1px solid var(--line); cursor:pointer; align-items:flex-start; }
+  .crit:hover { background:var(--soft); }
+  .crit input { margin-top:3px; width:17px; height:17px; flex-shrink:0; accent-color:var(--ok); }
+  .crit .req { font-size:.7rem; font-weight:700; color:var(--bad); margin-left:6px; text-transform:uppercase; }
+  .crit.single { border-top:0; }
+
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-top:14px; }
+  .sec { border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .sec h3 { margin:0 0 6px; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+  .sec ul { margin:0; padding-left:18px; } .sec li { margin:3px 0; }
+  .sec.dsm5 { background:var(--warn-soft); border-color:transparent; }
+  .sec p { margin:0; }
+  .row-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+  .btn { padding:7px 13px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; font-size:.86rem; cursor:pointer; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+  table.t { width:100%; border-collapse:collapse; font-size:.9rem; margin-top:6px; }
+  table.t th, table.t td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.t th { font-size:.74rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+
+  /* tools */
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .chips button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:6px 12px; border-radius:999px; font:inherit; font-size:.86rem; cursor:pointer; }
+  .chips button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .tool-item { padding:10px 0; border-top:1px solid var(--line); }
+  .tool-item:first-of-type { border-top:0; }
+  .tool-q { font-size:.94rem; margin-bottom:6px; }
+  .tool-q .n { color:var(--muted); margin-right:4px; }
+  .tool-hint { font-size:.78rem; color:var(--muted); margin:-2px 0 6px; }
+  .seg { display:flex; flex-wrap:wrap; gap:5px; }
+  .seg button { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:6px 10px; border-radius:7px; font:inherit; font-size:.84rem; cursor:pointer; min-width:36px; }
+  .seg button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .result { position:sticky; bottom:0; margin:14px -18px -18px; padding:12px 18px; border-top:1px solid var(--line); background:var(--card); border-radius:0 0 12px 12px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .score { font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .score small { font-size:.85rem; color:var(--muted); font-weight:600; }
+  .verdict { flex:1; min-width:200px; padding:8px 12px; border-radius:8px; font-weight:600; font-size:.92rem; }
+  .verdict.ok { background:var(--ok-soft); color:var(--ok); }
+  .verdict.warn { background:var(--warn-soft); color:var(--warn); }
+  .verdict.bad { background:var(--bad-soft); color:var(--bad); }
+  .verdict.na { background:var(--soft); color:var(--muted); }
+  .qtc { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .qtc label { font-size:.8rem; color:var(--muted); display:block; }
+  .qtc input, .qtc select { width:100%; margin-top:4px; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:var(--bg); color:var(--ink); }
+
+  /* checklists */
+  .cl-item { display:flex; gap:10px; align-items:flex-start; padding:8px 4px; border-top:1px solid var(--line); cursor:pointer; }
+  .cl-item:first-child { border-top:0; }
+  .cl-item input { width:18px; height:18px; margin-top:2px; accent-color:var(--ok); flex-shrink:0; }
+  .cl-item.checked .cl-t { color:var(--muted); text-decoration:line-through; }
+  .cl-item .cl-d { font-size:.8rem; color:var(--muted); }
+  .cl-group { font-weight:700; margin:14px 0 4px; font-size:.9rem; }
+  .prog { height:6px; background:var(--soft); border-radius:3px; overflow:hidden; margin:8px 0 4px; }
+  .prog i { display:block; height:100%; background:var(--ok); width:0; transition:width .2s; }
+  /* chuleta */
+  .ch-top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .ch-top input { flex:1; min-width:220px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; background:var(--card); color:var(--ink); }
+  .ch-jump { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px; }
+  .ch-jump a { font-size:.78rem; text-decoration:none; padding:3px 9px; border-radius:999px; background:var(--card); border:1px solid var(--line); color:var(--ink); }
+  .masonry { columns:3 330px; column-gap:14px; }
+  .ch-card { break-inside:avoid; background:var(--card); border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; padding:14px 16px; margin:0 0 14px; scroll-margin-top:80px; }
+  .ch-card.flashy { box-shadow:0 0 0 3px var(--accent); }
+  .ch-card h2 { margin:0 0 8px; font-size:1.05rem; display:flex; gap:8px; align-items:baseline; }
+  .ch-card h2 .cat { font-size:.66rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); font-weight:700; margin-left:auto; white-space:nowrap; }
+  .ch-row { display:grid; grid-template-columns:62px 1fr; gap:8px; padding:5px 0; border-top:1px dashed var(--line); font-size:.88rem; }
+  .ch-row:first-of-type { border-top:0; }
+  .ch-row .lb { font-size:.66rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; padding-top:3px; color:var(--muted); }
+  .ch-row .lb.ojo { color:var(--bad); } .ch-row .lb.tto { color:var(--ok); } .ch-row .lb.dx { color:var(--accent); }
+  .ch-row ul { margin:0; padding-left:16px; } .ch-row li { margin:1px 0; }
+  .ch-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .ch-links button { font-size:.76rem; padding:4px 9px; }
+  .ch-card table.t { font-size:.82rem; }
+  /* posología / ingreso */
+  .tabs { overflow-x:auto; max-width:100%; }
+  .tabs button { white-space:nowrap; }
+  .pcard { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--accent); border-radius:12px; padding:14px 18px; margin-bottom:14px; scroll-margin-top:80px; }
+  .pcard h2 { margin:0 0 4px; font-size:1.12rem; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .pcard h2 .num { font-size:.75rem; font-weight:800; background:var(--soft); border-radius:6px; padding:2px 8px; color:var(--muted); }
+  .pcard h2 .act { margin-left:auto; display:flex; gap:6px; }
+  .pcard .intro { color:var(--muted); font-size:.88rem; margin:0 0 8px; }
+  .pcard h4 { margin:12px 0 4px; font-size:.82rem; text-transform:uppercase; letter-spacing:.04em; }
+  .pcard ul { margin:4px 0; padding-left:18px; font-size:.9rem; } .pcard li { margin:2px 0; }
+  .twrap { overflow-x:auto; }
+  .pcard table.t td:first-child { font-weight:600; white-space:nowrap; }
+  .pcard table.t tr:hover td { background:var(--soft); }
+  .box { border-radius:8px; padding:8px 12px; font-size:.88rem; margin-top:8px; }
+  .box.alta { background:var(--ok-soft); } .box.alta b { color:var(--ok); }
+  .box.warn { background:var(--bad-soft); } .box.warn b { color:var(--bad); }
+  .box.info { background:var(--accent-soft); }
+  .src { font-size:.68rem; font-weight:800; color:var(--ok); border:1px solid var(--ok); border-radius:4px; padding:0 4px; margin-left:4px; vertical-align:1px; }
+  .orders { display:grid; grid-template-columns:120px 1fr; border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.9rem; }
+  .orders > div { padding:7px 10px; border-top:1px solid var(--line); }
+  .orders > div:nth-child(-n+2) { border-top:0; }
+  .orders .k { background:var(--soft); font-weight:700; font-size:.78rem; text-transform:uppercase; letter-spacing:.03em; }
+  .orders .k.ind { color:var(--bad); } .orders .k.tto { color:var(--ok); }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--card); padding:8px 16px; border-radius:8px; font-size:.88rem; z-index:50; }
+  @media (max-width:640px){ .orders { grid-template-columns:1fr; } .orders .k { border-top:1px solid var(--line); } .orders > div:nth-child(2) { border-top:0; } }
+  .disclaimer { font-size:.8rem; color:var(--muted); text-align:center; margin:20px 0 40px; }
+  .hidden { display:none !important; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns:1fr; }
+    nav.side { display:none; }
+    .mobile-pick { display:block; margin-bottom:12px; }
+    .mobile-pick select { width:100%; padding:10px; font:inherit; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); }
+    header { position:static; }
+    .hin { gap:8px; }
+    .brand small { display:none; }
+    .phones { order:3; width:100%; }
+    .seg button { min-width:32px; padding:6px 8px; }
+    .case-head h1 { font-size:1.2rem; }
+    .status { margin-left:0; }
+  }
+  @media print {
+    header, nav.side, .mobile-pick, .row-actions, .chips { display:none !important; }
+    body { background:#fff; } .card { break-inside:avoid; border:0; } .layout { display:block; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hin">
+    <div class="brand">Urgencias Psiquiatría <small>criterios DSM-IV-TR · herramientas</small></div>
+    <div class="tabs" role="tablist">
+      <button data-tab="chuleta" class="on">Chuleta</button>
+      <button data-tab="casos">Criterios</button>
+      <button data-tab="poso">Posología</button>
+      <button data-tab="ingreso">Ingreso</button>
+      <button data-tab="tools">Calculadoras</button>
+      <button data-tab="check">Checklists</button>
+    </div>
+    <div class="phones">
+      <a href="tel:024">024 Conducta suicida</a><a href="tel:112">112</a><a href="tel:016">016 VG</a>
+    </div>
+    <button class="icon-btn" id="theme" title="Cambiar tema">◐</button>
+  </div>
+</header>
+
+<main>
+  <!-- CHULETA -->
+  <section id="tab-chuleta">
+    <div class="ch-top"><input type="search" id="chq" placeholder="Filtrar chuleta (p. ej. litio, QT, embarazo, benzodiacepinas)…"></div>
+    <div class="ch-jump" id="chJump"></div>
+    <div class="masonry" id="chuleta"></div>
+  </section>
+
+  <!-- POSOLOGÍA -->
+  <section id="tab-poso" class="hidden">
+    <div class="ch-top"><input type="search" id="posq" placeholder="Buscar fármaco o cuadro (p. ej. sertralina, litio, IM, ancianos)…"></div>
+    <div class="ch-jump" id="posJump"></div>
+    <div id="poso"></div>
+  </section>
+
+  <!-- INGRESO / FARMATOOLS -->
+  <section id="tab-ingreso" class="hidden">
+    <div class="ch-top"><input type="search" id="ingq" placeholder="Buscar en órdenes de ingreso (p. ej. tiamina, 1:1, CK)…"></div>
+    <div class="ch-jump" id="ingJump"></div>
+    <div id="ingreso"></div>
+  </section>
+
+  <!-- CASOS -->
+  <section id="tab-casos" class="hidden">
+    <div class="layout">
+      <nav class="side">
+        <input type="search" id="q" placeholder="Buscar (p. ej. litio, voces, rigidez)…">
+        <div id="nav"></div>
+      </nav>
+      <div>
+        <div class="mobile-pick"><select id="pick"></select></div>
+        <div id="case"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTAS -->
+  <section id="tab-tools" class="hidden">
+    <div class="chips" id="toolChips"></div>
+    <div id="tool"></div>
+  </section>
+
+  <!-- CHECKLISTS -->
+  <section id="tab-check" class="hidden">
+    <div class="cols" style="margin-top:0" id="checklists"></div>
+  </section>
+
+  <p class="disclaimer">Material de estudio y consulta rápida. Criterios DSM-IV-TR resumidos y parafraseados. Dosis y pautas orientativas: contrasta siempre con ficha técnica, protocolos de tu servicio y el adjunto. Las escalas son de apoyo, no sustituyen al juicio clínico.</p>
+</main>
+
+<script>
+/* ============ DATOS: CASOS ============ */
+const CATS = {
+  urgencia:   { n:"Urgencia transversal", c:"var(--c-urgencia)" },
+  afectivo:   { n:"Trastornos del ánimo", c:"var(--c-afectivo)" },
+  psicosis:   { n:"Psicosis", c:"var(--c-psicosis)" },
+  ansiedad:   { n:"Ansiedad y estrés", c:"var(--c-ansiedad)" },
+  organico:   { n:"Orgánico / cognitivo", c:"var(--c-organico)" },
+  sustancias: { n:"Sustancias", c:"var(--c-sustancias)" },
+  personalidad:{ n:"Personalidad", c:"var(--c-personalidad)" },
+  tca:        { n:"Conducta alimentaria", c:"var(--c-tca)" }
+};
+
+const CASES = [
+/* ---------- URGENCIAS TRANSVERSALES ---------- */
+{ id:"suicida", cat:"urgencia", t:"Riesgo suicida / intento autolítico",
+  flash:"Pregunta directo: ideación → plan → medios → preparativos → intención. Preguntar NO induce al suicidio.",
+  alert:["Plan estructurado, medios letales accesibles, intento reciente, despedidas o calma súbita tras agitación = RIESGO ALTO","Intoxicación medicamentosa: primero estabilidad somática, después valoración psiquiátrica","Nunca alta con riesgo sin comentarlo con el adjunto"],
+  blocks:[
+    { k:"1", t:"Factores de riesgo presentes", info:true, items:["Intento previo (el factor más potente)","Trastorno mental (depresión, bipolar, psicosis, TLP, consumo)","Varón, edad avanzada, soledad, sin pareja","Enfermedad física crónica o dolor","Pérdida reciente / crisis vital","Acceso a medios letales","Impulsividad, desesperanza","Consumo de alcohol/tóxicos activo","Voces que ordenan hacerse daño"] },
+    { k:"2", t:"Gravedad de la ideación (C-SSRS)", info:true, items:["Deseo de estar muerto / no despertar","Pensamientos activos de suicidarse","Ha pensado en el método","Intención de llevarlo a cabo","Plan detallado / preparativos","Conducta suicida en los últimos 3 meses"] },
+    { k:"3", t:"Factores protectores", info:true, items:["Apoyo familiar/social real esta noche","Hijos a cargo / responsabilidades","Creencias religiosas o morales","Vinculación terapéutica y adherencia","Capacidad de planificar el futuro","Acepta plan de seguridad"] }
+  ],
+  dd:["Autolesión no suicida (TLP): valorar intencionalidad y función","Conducta suicida en contexto de intoxicación aguda: revalorar sobrio","Psicosis con alucinaciones imperativas","Depresión con síntomas psicóticos / melancolía"],
+  mx:["Riesgo ALTO: no dejar solo, retirar objetos, valorar ingreso (voluntario o involuntario art. 763 LEC)","Riesgo BAJO-MODERADO: plan de seguridad por escrito, implicar familia (con consentimiento), retirada de medios, cita precoz en CSM/AP","Plan de seguridad: señales de alarma, estrategias propias, personas/lugares de distracción, contactos de apoyo, profesionales, 024 / 112","Documentar: ideación, plan, medios, intencionalidad, intentos previos, protectores y decisión"],
+  tools:["cssrs","sad"] },
+
+{ id:"agitacion", cat:"urgencia", t:"Agitación psicomotriz",
+  flash:"Seguridad → descartar orgánico → desescalada verbal → oral antes que IM → contención como último recurso.",
+  alert:["Descarta SIEMPRE: hipoglucemia, hipoxia, delirium, intoxicación/abstinencia, TCE, retención urinaria","ECG si se va a medicar (QTc)","Olanzapina IM + benzodiacepina IM/IV: riesgo de depresión respiratoria — evitar la combinación"],
+  blocks:[
+    { k:"1", t:"Causas a descartar (marca lo comprobado)", info:true, items:["Glucemia capilar","Saturación O₂ y constantes","Tóxicos (historia ± orina) / alcoholemia","Signos de abstinencia (alcohol, BZD)","Focalidad neurológica / TCE","Fiebre, infección, retención urinaria, dolor","Fármacos (corticoides, anticolinérgicos, levodopa)"] }
+  ],
+  notes:[
+    "<b>Pautas orientativas</b> (confirmar con tu protocolo):",
+    "<table class='t'><tr><th>Situación</th><th>Vía oral (preferible)</th><th>IM si no colabora</th></tr>"+
+    "<tr><td>Ansiedad / agitación leve sin psicosis</td><td>Lorazepam 1-2 mg VO/SL</td><td>Midazolam 5 mg IM</td></tr>"+
+    "<tr><td>Psicosis / manía con agitación</td><td>Olanzapina 5-10 mg VO (bucodispersable) o risperidona 2 mg</td><td>Haloperidol 5 mg + lorazepam 2 mg o + prometazina 25-50 mg; o olanzapina 10 mg IM (sin BZD parenteral)</td></tr>"+
+    "<tr><td>Intoxicación por alcohol</td><td colspan='2'>Evitar BZD; haloperidol 5 mg si precisa</td></tr>"+
+    "<tr><td>Abstinencia alcohol / BZD</td><td colspan='2'>Benzodiacepinas (diazepam; lorazepam si hepatopatía)</td></tr>"+
+    "<tr><td>Delirium / anciano</td><td colspan='2'>Tratar causa; haloperidol 0,5-1 mg (evitar BZD salvo abstinencia). En Lewy/Parkinson evitar antipsicóticos típicos</td></tr></table>",
+    "Con antipsicótico IM añadir biperideno o prometazina para prevenir distonía aguda."
+  ],
+  mx:["Desescalada: tono calmado, distancia de seguridad, una sola persona habla, ofrecer opciones","Contención mecánica: orden médica, protocolo del centro, vigilancia continua, registro y revisión periódica","Monitorizar tras sedación: constantes, nivel de sedación (RASS), vía aérea"],
+  tools:["rass","qtc"] },
+
+{ id:"sns_snm", cat:"urgencia", t:"Sd. neuroléptico maligno vs serotoninérgico",
+  flash:"Clonus + horas tras ISRS = serotoninérgico. Rigidez en tubo de plomo + días tras antipsicótico + CPK ↑ = SNM.",
+  alert:["Ambos son potencialmente mortales: suspender el fármaco causal y medidas de soporte","Hipertermia >41 °C → UCI"],
+  blocks:[
+    { k:"A", t:"SNM (criterios de investigación DSM-IV): rigidez muscular intensa + fiebre en relación con neuroléptico" },
+    { k:"B", t:"≥2 de los siguientes", min:2, items:["Diaforesis","Disfagia","Temblor","Incontinencia","Alteración de conciencia (confusión → coma)","Mutismo","Taquicardia","Tensión arterial elevada o lábil","Leucocitosis","CPK elevada (lesión muscular)"] },
+    { k:"C", t:"No se debe a otra sustancia (p. ej. fenciclidina) ni a enfermedad neurológica/médica (p. ej. encefalitis vírica)" },
+    { k:"D", t:"No se explica mejor por un trastorno mental (p. ej. trastorno del ánimo con catatonía)" }
+  ],
+  notes:["<table class='t'><tr><th></th><th>Serotoninérgico</th><th>Neuroléptico maligno</th></tr>"+
+    "<tr><td>Fármaco</td><td>ISRS, IRSN, IMAO, tramadol, linezolid, triptanes, litio (combinaciones)</td><td>Antipsicóticos; retirada brusca de L-DOPA</td></tr>"+
+    "<tr><td>Inicio</td><td>Horas (&lt;24 h)</td><td>Días a semanas</td></tr>"+
+    "<tr><td>Neuromuscular</td><td>Clonus, hiperreflexia, mioclonías, temblor</td><td>Rigidez en tubo de plomo, bradicinesia, hiporreflexia</td></tr>"+
+    "<tr><td>Otros</td><td>Midriasis, diarrea, agitación, diaforesis</td><td>Disautonomía, alteración de conciencia, CPK muy ↑, leucocitosis</td></tr>"+
+    "<tr><td>Tratamiento</td><td>Suspender, soporte, BZD; ciproheptadina si grave</td><td>Suspender, UCI, hidratación, enfriamiento, dantroleno / bromocriptina, BZD</td></tr>"+
+    "<tr><td>Resolución</td><td>24-72 h</td><td>Días a 2 semanas</td></tr></table>"],
+  dd:["Catatonía maligna","Hipertermia maligna (anestésicos)","Golpe de calor","Intoxicación anticolinérgica (piel seca y roja, midriasis, retención)","Intoxicación simpaticomimética (cocaína, anfetaminas)","Infección SNC / encefalitis","Abstinencia de alcohol o BZD"],
+  mx:["Analítica con CPK, función renal, iones, mioglobinuria; hemograma","Hidratación, control de temperatura, monitorización","Distonía aguda: biperideno 5 mg IM/IV. Acatisia: reducir dosis, propranolol"],
+  tools:["hunter"] },
+
+{ id:"legal", cat:"urgencia", t:"Ingreso involuntario y aspectos legales",
+  flash:"Art. 763 LEC: trastorno psíquico que impide decidir + necesidad de ingreso urgente → comunicar al juzgado en 24 h.",
+  alert:["La negativa a ingresar NO basta: debe existir trastorno mental que anule la capacidad de decidir sobre el ingreso","Documenta motivo, valoración de capacidad y alternativas consideradas"],
+  blocks:[
+    { k:"1", t:"Valoración de capacidad (las 4 habilidades)", info:true, items:["Comprende la información relevante","Aprecia su situación y consecuencias","Razona y compara alternativas","Expresa una elección consistente"] }
+  ],
+  mx:["Ingreso urgente involuntario: el centro comunica al juez en ≤24 h; el juez ratifica en ≤72 h tras la comunicación","Traslado involuntario: solicitar apoyo de fuerzas de seguridad / 112 según protocolo","Ley 8/2021: sistema de apoyos a la capacidad jurídica (sustituye a la incapacitación)","Confidencialidad: puede romperse ante riesgo grave para el paciente o terceros","Violencia de género / maltrato: detección y parte de lesiones (016)"],
+  dd:[] },
+
+/* ---------- AFECTIVOS ---------- */
+{ id:"edm", cat:"afectivo", t:"Episodio depresivo mayor",
+  flash:"≥5 de 9 síntomas, casi cada día, ≥2 semanas. Obligatorio: ánimo deprimido o anhedonia.",
+  alert:["Pregunta SIEMPRE por ideación suicida","Pregunta por euforia/hipomanía previa ANTES de pautar antidepresivo (viraje)","Síntomas psicóticos, melancolía grave, no ingesta o alto riesgo suicida → valorar ingreso"],
+  blocks:[
+    { k:"A", t:"≥5 síntomas durante ≥2 semanas, cambio respecto a lo previo; al menos uno es (1) o (2)", min:5, req:[0,1], items:[
+      "Ánimo deprimido la mayor parte del día, casi cada día (en niños/adolescentes puede ser irritable)",
+      "Anhedonia: marcada pérdida de interés o placer",
+      "Pérdida o aumento de peso significativo (>5 % en un mes) o del apetito",
+      "Insomnio o hipersomnia",
+      "Agitación o enlentecimiento psicomotor (observable por otros)",
+      "Fatiga o pérdida de energía",
+      "Sentimientos de inutilidad o de culpa excesiva o inapropiada",
+      "Menor capacidad para pensar, concentrarse o decidir",
+      "Pensamientos recurrentes de muerte, ideación suicida, plan o intento"] },
+    { k:"B", t:"No cumple criterios de episodio mixto" },
+    { k:"C", t:"Malestar clínicamente significativo o deterioro social / laboral" },
+    { k:"D", t:"No se debe a sustancias ni a enfermedad médica (p. ej. hipotiroidismo)" },
+    { k:"E", t:"No se explica mejor por duelo (o dura >2 meses, o hay deterioro marcado, inutilidad mórbida, ideación suicida, psicosis o enlentecimiento)" }
+  ],
+  spec:"Gravedad: leve / moderado / grave sin o con síntomas psicóticos (congruentes o no con el ánimo). Especificadores: crónico (≥2 años), catatónico, melancólico, atípico, de inicio en el posparto (≤4 semanas). Trastorno depresivo mayor = ≥1 EDM sin episodios maníacos, mixtos ni hipomaníacos.",
+  dd:["Trastorno bipolar (episodio depresivo)","Duelo normal","Trastorno adaptativo","Distimia (≥2 años, síntomas menos intensos)","Hipotiroidismo, anemia, B12, fármacos (corticoides, interferón, isotretinoína)","Demencia (pseudodemencia depresiva)","Consumo / abstinencia de sustancias"],
+  mx:["Valoración del riesgo suicida y plan de seguridad","Leve: psicoeducación, activación conductual, seguimiento","Moderada-grave: ISRS (sertralina, escitalopram); esperar 4-6 semanas","<25 años: vigilar activación e ideación al inicio","Derivación urgente si psicosis, riesgo suicida alto o no ingesta"],
+  dsm5:"Elimina la exclusión por duelo. Añade especificadores «con ansiedad» y «con características mixtas». El episodio mixto desaparece.",
+  tools:["phq9","cssrs"] },
+
+{ id:"mania", cat:"afectivo", t:"Episodio maníaco",
+  flash:"Ánimo elevado/expansivo/irritable ≥1 semana (o ingreso) + ≥3 síntomas (4 si solo irritable) + deterioro marcado, ingreso o psicosis.",
+  alert:["Descarta tóxicos (cocaína, anfetaminas), hipertiroidismo, corticoides y causa neurológica (primer episodio >40 años → orgánico)","Conductas de riesgo: gastos, sexuales, conducción, heteroagresividad","Suele carecer de insight: valorar ingreso involuntario"],
+  blocks:[
+    { k:"A", t:"Periodo diferenciado de ánimo anormal y persistentemente elevado, expansivo o irritable ≥1 semana (o cualquier duración si requiere ingreso)", min:1, items:["Ánimo elevado o expansivo","Ánimo SOLO irritable"] },
+    { k:"B", t:"Síntomas persistentes y significativos", min:3, minRule:{ block:"A", item:1, alone:true, then:4 }, items:[
+      "Autoestima exagerada o grandiosidad",
+      "Disminución de la necesidad de dormir (descansado con 3 h)",
+      "Más hablador de lo habitual o verborreico (presión del habla)",
+      "Fuga de ideas o sensación de pensamiento acelerado",
+      "Distraibilidad (estímulos externos irrelevantes)",
+      "Aumento de la actividad intencionada (social, laboral, sexual) o agitación",
+      "Implicación excesiva en actividades placenteras con consecuencias graves (compras, sexo, inversiones)"] },
+    { k:"C", t:"No cumple criterios de episodio mixto" },
+    { k:"D", t:"Deterioro laboral/social marcado, O necesita hospitalización, O hay síntomas psicóticos" },
+    { k:"E", t:"No se debe a sustancia ni enfermedad médica (en DSM-IV, la manía inducida por antidepresivo/TEC no cuenta para bipolar I)" }
+  ],
+  spec:"Trastorno bipolar I: ≥1 episodio maníaco o mixto. Bipolar II: ≥1 EDM + ≥1 hipomanía, sin manía ni mixto nunca. Ciclotimia: ≥2 años (1 en niños) con síntomas hipomaníacos y depresivos sin criterios completos, sin >2 meses libres. Especificadores: con síntomas psicóticos, catatónicos, de inicio en el posparto, ciclación rápida (≥4 episodios/año).",
+  dd:["Hipomanía (≥4 días, sin deterioro marcado, sin psicosis ni ingreso)","Intoxicación por estimulantes","Hipertiroidismo, corticoides, lesión frontal, esclerosis múltiple","Esquizofrenia / trastorno esquizoafectivo","TDAH (crónico, no episódico)","TLP (inestabilidad de horas, reactiva)"],
+  mx:["Seguridad y contención si agitación (ver Agitación)","Analítica, TSH, tóxicos en orina, ± neuroimagen si primer episodio atípico","Suspender antidepresivos","Antipsicótico atípico (olanzapina, risperidona, quetiapina, aripiprazol) ± BZD","Litio: litemia 0,6-1,0 mEq/L (toxicidad >1,5; grave >2,5). Valproato: evitar en mujer en edad fértil","Habitualmente indicación de ingreso"],
+  dsm5:"El criterio A exige también aumento de la actividad o la energía. La manía que persiste tras antidepresivo más allá del efecto fisiológico SÍ cuenta como bipolar I. El episodio mixto pasa a ser especificador «con características mixtas».",
+  example:"Varón de 30 años, 5 días casi sin dormir, habla sin parar, va a «fundar una empresa», ha gastado sus ahorros en un coche, irritable con la familia: manía.",
+  tools:["qtc"] },
+
+{ id:"hipomania", cat:"afectivo", t:"Episodio hipomaníaco",
+  flash:"Igual que la manía pero ≥4 días, cambio observable por otros, SIN deterioro marcado, SIN psicosis y SIN ingreso.",
+  alert:["Define el bipolar tipo II: búscala activamente en todo paciente deprimido","Si hay psicosis o necesita ingreso → por definición es manía"],
+  blocks:[
+    { k:"A", t:"Ánimo persistentemente elevado, expansivo o irritable ≥4 días, claramente distinto del ánimo habitual", min:1, items:["Ánimo elevado o expansivo","Ánimo SOLO irritable"] },
+    { k:"B", t:"Síntomas persistentes y significativos", min:3, minRule:{ block:"A", item:1, alone:true, then:4 }, items:[
+      "Autoestima exagerada o grandiosidad","Disminución de la necesidad de dormir","Más hablador de lo habitual","Fuga de ideas / pensamiento acelerado","Distraibilidad","Aumento de la actividad intencionada o agitación","Implicación excesiva en actividades placenteras de riesgo"] },
+    { k:"C", t:"Cambio inequívoco de la actividad, no característico del sujeto cuando está asintomático" },
+    { k:"D", t:"La alteración del ánimo y el cambio de actividad son observables por otros" },
+    { k:"E", t:"NO es suficientemente grave para causar deterioro marcado, NO requiere ingreso y NO hay síntomas psicóticos" },
+    { k:"F", t:"No se debe a sustancias ni enfermedad médica" }
+  ],
+  dd:["Manía","Eutimia con buen funcionamiento","Intoxicación por estimulantes","Ciclotimia"],
+  mx:["No suele precisar ingreso","Derivación preferente a salud mental (sospecha de bipolar)","Evitar antidepresivo en monoterapia"],
+  dsm5:"Igual que en manía: exige aumento de energía/actividad en el criterio A.",
+  example:"Mujer de 35 años, 5 días durmiendo 4 horas y sintiéndose descansada, muy productiva y habladora; sigue trabajando bien y su pareja nota que «está distinta»: hipomanía." },
+
+{ id:"mixto", cat:"afectivo", t:"Episodio mixto (DSM-IV)",
+  flash:"Criterios de manía Y de depresión mayor casi cada día durante ≥1 semana.",
+  alert:["Alto riesgo suicida (disforia + impulsividad + energía)","Los antidepresivos pueden empeorarlo"],
+  blocks:[
+    { k:"A", t:"Se cumplen criterios de episodio maníaco y de EDM (salvo duración) casi cada día durante ≥1 semana" },
+    { k:"B", t:"Deterioro laboral/social marcado, O hospitalización, O síntomas psicóticos" },
+    { k:"C", t:"No se debe a sustancias ni enfermedad médica" }
+  ],
+  dd:["Agitación ansiosa en depresión","TLP","Intoxicación / abstinencia"],
+  mx:["Valorar riesgo suicida","Suspender antidepresivos; antipsicótico atípico o valproato","Habitualmente ingreso"],
+  dsm5:"Desaparece como episodio: se usa el especificador «con características mixtas» (≥3 síntomas del polo opuesto)." },
+
+/* ---------- PSICOSIS ---------- */
+{ id:"esquizo", cat:"psicosis", t:"Esquizofrenia",
+  flash:"≥2 síntomas psicóticos ≥1 mes (1 si delirio extraño o voces que comentan/dialogan) + alteración total ≥6 meses + deterioro.",
+  alert:["Primer episodio: analítica, tóxicos en orina, ± TC/RM, descartar orgánico (encefalitis anti-NMDA si psicosis + crisis + discinesias en joven)","Voces imperativas de autolesión/heteroagresión = alarma","Valorar riesgo, capacidad de autocuidado y adherencia"],
+  blocks:[
+    { k:"A", t:"≥2 durante una parte significativa de 1 mes (o menos si tratado). Basta 1 si delirio extraño o voces que comentan/conversan", min:2, orItem:5, items:[
+      "Ideas delirantes","Alucinaciones","Lenguaje desorganizado (descarrilamiento, incoherencia)","Comportamiento catatónico o gravemente desorganizado","Síntomas negativos (aplanamiento afectivo, alogia, abulia)",
+      "↳ Delirio extraño, o voz que comenta la conducta, o ≥2 voces conversando entre sí (basta este)"] },
+    { k:"B", t:"Disfunción social / laboral significativa respecto al nivel previo" },
+    { k:"C", t:"Signos continuos ≥6 meses (incluye ≥1 mes de fase activa; puede incluir pródromos y residual)" },
+    { k:"D", t:"Excluidos trastorno esquizoafectivo y del estado de ánimo con síntomas psicóticos" },
+    { k:"E", t:"No se debe a sustancias ni enfermedad médica" },
+    { k:"F", t:"Si hay autismo / TGD, solo si delirios o alucinaciones prominentes ≥1 mes" }
+  ],
+  spec:"Subtipos DSM-IV: paranoide, desorganizado, catatónico, indiferenciado, residual. Curso: episódico con/sin síntomas residuales, continuo, episodio único.",
+  dd:["Psicosis inducida por sustancias (cannabis, cocaína, anfetaminas, corticoides)","Delirium","Trastorno bipolar / depresión con síntomas psicóticos","Esquizoafectivo, esquizofreniforme, psicótico breve, delirante","Enfermedad médica: epilepsia temporal, tumor, encefalitis, LES, tiroides"],
+  mx:["Ambiente tranquilo, valorar agitación","Antipsicótico atípico (risperidona, olanzapina, aripiprazol, paliperidona)","ECG basal (QTc), perfil metabólico","Primer episodio: derivación preferente/urgente; recaída: revisar adherencia y tóxicos","Clozapina en resistencia (≥2 fracasos)"],
+  dsm5:"Desaparecen los subtipos y el trato especial a delirios extraños / voces de Schneider: siempre ≥2 síntomas, al menos uno delirio, alucinación o lenguaje desorganizado.",
+  tools:["bush","qtc"] },
+
+{ id:"otrospsic", cat:"psicosis", t:"Otros trastornos psicóticos",
+  flash:"La DURACIÓN decide: <1 mes breve · 1-6 meses esquizofreniforme · ≥6 meses esquizofrenia.",
+  alert:["Siempre descartar tóxicos y causa orgánica antes de etiquetar"],
+  notes:["<table class='t'><tr><th>Trastorno</th><th>Clave DSM-IV-TR</th></tr>"+
+    "<tr><td><b>Psicótico breve</b></td><td>≥1 síntoma psicótico (delirios, alucinaciones, lenguaje o conducta desorganizados) ≥1 día y &lt;1 mes, con retorno completo. Especificar con/sin desencadenante grave o de inicio en el posparto.</td></tr>"+
+    "<tr><td><b>Esquizofreniforme</b></td><td>Criterios A, D y E de esquizofrenia; duración ≥1 mes y &lt;6 meses. No exige deterioro.</td></tr>"+
+    "<tr><td><b>Esquizoafectivo</b></td><td>Episodio afectivo mayor (EDM, manía o mixto) concurrente con criterio A de esquizofrenia + ≥2 semanas de delirios o alucinaciones SIN síntomas afectivos prominentes. Tipo bipolar o depresivo.</td></tr>"+
+    "<tr><td><b>Delirante</b></td><td>Ideas delirantes NO extrañas ≥1 mes; nunca criterio A de esquizofrenia; funcionamiento poco deteriorado fuera del delirio. Tipos: erotomaníaco, grandiosidad, celotípico, persecutorio, somático, mixto.</td></tr>"+
+    "<tr><td><b>Inducido por sustancias</b></td><td>Alucinaciones o delirios durante o en el mes siguiente a intoxicación/abstinencia, sin que el sujeto sea consciente de que los causa la sustancia.</td></tr>"+
+    "<tr><td><b>Debido a enfermedad médica</b></td><td>Evidencia por historia, exploración o pruebas de que es efecto fisiológico directo de una enfermedad.</td></tr>"+
+    "<tr><td><b>Psicosis puerperal</b></td><td>Urgencia psiquiátrica: riesgo de suicidio e infanticidio. Suele ser bipolar. Ingreso.</td></tr></table>"],
+  mx:["Analítica completa, TSH, tóxicos, ± neuroimagen","Antipsicótico atípico a dosis bajas","Seguimiento: si persiste >1 mes reevaluar diagnóstico"] },
+
+{ id:"catatonia", cat:"psicosis", t:"Catatonía",
+  flash:"≥2 de: inmovilidad/estupor, hiperactividad sin propósito, negativismo/mutismo, posturas/estereotipias, ecolalia/ecopraxia.",
+  alert:["Catatonía maligna (fiebre + disautonomía) = urgencia vital","Evitar antipsicóticos hasta aclarar (riesgo de SNM)","Causa médica frecuente: encefalitis, epilepsia no convulsiva, metabólica"],
+  blocks:[
+    { k:"A", t:"Especificador catatónico DSM-IV: ≥2 de", min:2, items:[
+      "Inmovilidad motora: catalepsia (incluida flexibilidad cérea) o estupor",
+      "Actividad motora excesiva sin propósito ni influencia de estímulos externos",
+      "Negativismo extremo (resistencia sin motivo, mantener postura rígida) o mutismo",
+      "Peculiaridades del movimiento voluntario: posturas, estereotipias, manierismos, muecas",
+      "Ecolalia o ecopraxia"] }
+  ],
+  spec:"En DSM-IV aparece como especificador de trastornos del ánimo, subtipo de esquizofrenia o «catatonía debida a enfermedad médica».",
+  dd:["SNM","Estupor depresivo","Delirium hipoactivo","Estado epiléptico no convulsivo (EEG)","Encefalitis anti-NMDA","Mutismo acinético / lesión frontal"],
+  mx:["Test de lorazepam: 1-2 mg IV/IM, revalorar a los 15-30 min (Bush-Francis)","Hidratación, nutrición, profilaxis de TVP","Si no responde o maligna: TEC"],
+  dsm5:"Pasa a ser entidad transversal: ≥3 de 12 síntomas (catatonía asociada a otro trastorno, debida a afección médica o no especificada).",
+  tools:["bush"] },
+
+/* ---------- ANSIEDAD ---------- */
+{ id:"panico", cat:"ansiedad", t:"Crisis de angustia / trastorno de pánico",
+  flash:"Crisis: ≥4 de 13 síntomas, inicio brusco, pico en 10 min. Trastorno: crisis recurrentes inesperadas + ≥1 mes de miedo o cambios de conducta.",
+  alert:["Descarta SCA, TEP, arritmias, hipoglucemia, hipertiroidismo, asma/EPOC, feocromocitoma, cafeína/tóxicos y abstinencia","ECG y glucemia si dudas, sobre todo >40 años o factores de riesgo"],
+  blocks:[
+    { k:"Cr", t:"Crisis de angustia: ≥4 síntomas que empiezan bruscamente y alcanzan su máximo en 10 minutos", min:4, items:[
+      "Palpitaciones o taquicardia","Sudoración","Temblores o sacudidas","Sensación de ahogo o falta de aliento","Sensación de atragantarse","Opresión o malestar torácico","Náuseas o molestias abdominales","Inestabilidad, mareo o desmayo","Desrealización o despersonalización","Miedo a perder el control o volverse loco","Miedo a morir","Parestesias","Escalofríos o sofocaciones"] },
+    { k:"A1", t:"Crisis de angustia inesperadas y recidivantes" },
+    { k:"A2", t:"≥1 crisis seguida durante ≥1 mes de ≥1 de", min:1, items:["Inquietud persistente por nuevas crisis","Preocupación por sus consecuencias (infarto, «volverse loco»)","Cambio significativo del comportamiento relacionado"] },
+    { k:"C", t:"No se debe a sustancias ni enfermedad médica" },
+    { k:"D", t:"No se explica mejor por otro trastorno (fobia social, específica, TOC, TEPT, ansiedad por separación)" }
+  ],
+  spec:"Con o sin agorafobia (miedo a lugares donde escapar es difícil o no hay ayuda).",
+  dd:["Síndrome coronario agudo, arritmias, TEP","Hipertiroidismo, hipoglucemia, feocromocitoma","Intoxicación (cocaína, cafeína) o abstinencia (alcohol, BZD)","Crisis de angustia en otro trastorno (fobias, TEPT)"],
+  mx:["Ambiente tranquilo, explicar y validar, respiración diafragmática","Si precisa: lorazepam 1 mg SL / alprazolam 0,5 mg (uso puntual)","Al alta: psicoeducación, derivación a AP; ISRS + TCC como tratamiento de fondo","Evitar BZD de forma prolongada"],
+  dsm5:"Agorafobia pasa a ser diagnóstico independiente. La crisis de angustia puede ser especificador de cualquier trastorno." },
+
+{ id:"tag", cat:"ansiedad", t:"Trastorno de ansiedad generalizada",
+  flash:"Preocupación excesiva y difícil de controlar ≥6 meses + ≥3 de 6 síntomas (1 en niños).",
+  alert:["No es motivo de urgencia por sí mismo: valorar desencadenante, consumo y comorbilidad depresiva"],
+  blocks:[
+    { k:"A", t:"Ansiedad y preocupación excesivas, la mayoría de los días ≥6 meses, sobre diversos temas" },
+    { k:"B", t:"Dificultad para controlar la preocupación" },
+    { k:"C", t:"≥3 de los siguientes (1 en niños)", min:3, items:["Inquietud o sensación de estar atrapado","Fatigabilidad fácil","Dificultad para concentrarse o mente en blanco","Irritabilidad","Tensión muscular","Alteraciones del sueño"] },
+    { k:"D", t:"No se limita a los temas de otro trastorno (pánico, fobia social, TOC, hipocondría…)" },
+    { k:"E", t:"Malestar significativo o deterioro" },
+    { k:"F", t:"No se debe a sustancias ni enfermedad médica, ni aparece solo durante trastorno afectivo, psicótico o TGD" }
+  ],
+  dd:["Hipertiroidismo, cafeína, estimulantes, abstinencia","Depresión","Trastorno de pánico","Trastorno adaptativo"],
+  mx:["Psicoeducación, TCC; ISRS/IRSN (sertralina, escitalopram, venlafaxina, duloxetina); pregabalina alternativa","BZD solo 2-4 semanas"],
+  tools:["gad7"] },
+
+{ id:"tept", cat:"ansiedad", t:"TEPT / trastorno por estrés agudo",
+  flash:"Trauma + reexperimentación (≥1) + evitación/embotamiento (≥3) + hiperactivación (≥2) durante >1 mes.",
+  alert:["Valorar riesgo suicida y consumo de sustancias","Violencia de género / agresión sexual: protocolo específico, parte de lesiones, 016"],
+  blocks:[
+    { k:"A", t:"Trauma: experimentó/presenció muerte, amenaza de muerte o daño grave (A1) y respondió con temor, desesperanza u horror intensos (A2)" },
+    { k:"B", t:"Reexperimentación (≥1)", min:1, items:["Recuerdos intrusivos y recurrentes","Sueños recurrentes sobre el acontecimiento","Sentir que el suceso está ocurriendo (flashbacks)","Malestar psicológico intenso ante recuerdos o señales","Reactividad fisiológica ante señales"] },
+    { k:"C", t:"Evitación y embotamiento (≥3)", min:3, items:["Evita pensamientos, sentimientos o conversaciones","Evita actividades, lugares o personas","Incapacidad de recordar aspectos importantes del trauma","Reducción del interés en actividades","Sensación de desapego de los demás","Restricción de la vida afectiva","Sensación de futuro desolador"] },
+    { k:"D", t:"Aumento de la activación (≥2)", min:2, items:["Dificultad para conciliar o mantener el sueño","Irritabilidad o ataques de ira","Dificultad de concentración","Hipervigilancia","Respuestas exageradas de sobresalto"] },
+    { k:"E", t:"Duración de B, C y D >1 mes" },
+    { k:"F", t:"Malestar significativo o deterioro" }
+  ],
+  spec:"Agudo (<3 meses), crónico (≥3 meses), de inicio demorado (≥6 meses tras el trauma). Trastorno por estrés agudo: inicio en las 4 semanas tras el trauma, dura 2 días-4 semanas, con ≥3 síntomas disociativos (embotamiento, reducción de la conciencia del entorno, desrealización, despersonalización, amnesia disociativa).",
+  dd:["Trastorno adaptativo","Trastorno por estrés agudo (<1 mes)","Depresión, TAG","TCE (si trauma físico)"],
+  mx:["Seguridad, escucha, NO forzar el relato (evitar debriefing obligatorio)","Insomnio/hiperactivación: medidas no farmacológicas; evitar BZD de rutina","Derivación para terapia centrada en el trauma (TCC, EMDR); ISRS (sertralina, paroxetina)"],
+  dsm5:"Sale de los trastornos de ansiedad. Elimina A2. Cuatro grupos: intrusión, evitación, alteraciones cognitivas y del ánimo, hiperactivación." },
+
+{ id:"adaptativo", cat:"ansiedad", t:"Trastorno adaptativo",
+  flash:"Síntomas emocionales/conductuales en los 3 meses tras un estresante identificable, desproporcionados o con deterioro; ceden ≤6 meses tras el estresante.",
+  alert:["Frecuente en urgencias tras crisis vitales: no subestimes el riesgo suicida"],
+  blocks:[
+    { k:"A", t:"Síntomas en respuesta a un estresante identificable, dentro de los 3 meses siguientes" },
+    { k:"B", t:"Malestar mayor de lo esperable o deterioro significativo" },
+    { k:"C", t:"No cumple criterios de otro trastorno del eje I ni es exacerbación de uno previo" },
+    { k:"D", t:"No es un duelo" },
+    { k:"E", t:"Una vez cesado el estresante, los síntomas no persisten >6 meses" }
+  ],
+  spec:"Con estado de ánimo depresivo · con ansiedad · mixto ansioso-depresivo · con trastorno de comportamiento · mixto emocional y de comportamiento · no especificado. Agudo (<6 meses) o crónico.",
+  dd:["Episodio depresivo mayor","TEPT / estrés agudo","Duelo normal"],
+  mx:["Escucha, validación, evitar medicalizar","Activar recursos sociales; seguimiento en AP","Hipnótico puntual si insomnio grave"] },
+
+/* ---------- ORGÁNICO ---------- */
+{ id:"delirium", cat:"organico", t:"Delirium (síndrome confusional agudo)",
+  flash:"Alteración de conciencia y atención + cambio cognitivo, inicio agudo (horas-días) y curso FLUCTUANTE, con causa orgánica.",
+  alert:["Es una urgencia MÉDICA: busca la causa (infección, fármacos, metabólico, retención, estreñimiento, dolor, abstinencia)","El hipoactivo es el más infradiagnosticado","Alucinaciones visuales + primer episodio >40 años = piensa en orgánico"],
+  blocks:[
+    { k:"A", t:"Alteración de la conciencia con menor capacidad para centrar, mantener o dirigir la atención" },
+    { k:"B", t:"Cambio cognitivo (memoria, orientación, lenguaje) o alteración perceptiva no explicada por demencia previa" },
+    { k:"C", t:"Se presenta en un periodo corto (horas o días) y tiende a fluctuar a lo largo del día" },
+    { k:"D", t:"Evidencia (historia, exploración, pruebas) de enfermedad médica, intoxicación, abstinencia o múltiples causas" }
+  ],
+  spec:"Debido a enfermedad médica · inducido por intoxicación · por abstinencia · de múltiples etiologías. Forma clínica: hiperactivo, hipoactivo, mixto.",
+  dd:["Demencia (inicio insidioso, conciencia conservada; puede coexistir)","Psicosis primaria (conciencia clara, alucinaciones auditivas)","Depresión (en el hipoactivo)","Estado epiléptico no convulsivo"],
+  mx:["Analítica (iones, glucosa, función renal/hepática, calcio), sedimento, Rx tórax, ECG, ± TC","Revisar fármacos: anticolinérgicos, BZD, opioides, corticoides","Medidas no farmacológicas: orientación, gafas/audífonos, familia, luz-oscuridad","Haloperidol a dosis bajas solo si agitación grave o peligro. BZD solo en abstinencia","Lewy/Parkinson: evitar haloperidol (quetiapina a dosis baja)"],
+  dsm5:"El criterio A pasa a «alteración de la atención y de la conciencia» (atención como núcleo).",
+  tools:["cam","fourAT"] },
+
+/* ---------- SUSTANCIAS ---------- */
+{ id:"oh", cat:"sustancias", t:"Abstinencia e intoxicación alcohólica",
+  flash:"Abstinencia: tras cese de consumo intenso, ≥2 síntomas. Aparece a las 6-24 h; delirium tremens a las 48-96 h.",
+  alert:["Tiamina parenteral ANTES de glucosa (Wernicke: confusión + oftalmoplejía + ataxia)","Delirium tremens: confusión, alucinaciones, fiebre, convulsiones = urgencia vital","Valora traumatismo craneal, hipoglucemia y otros tóxicos asociados"],
+  blocks:[
+    { k:"A", t:"Interrupción o disminución de un consumo de alcohol abundante y prolongado" },
+    { k:"B", t:"≥2 síntomas en horas o días", min:2, items:["Hiperactividad autonómica (sudoración, FC >100)","Temblor distal de manos","Insomnio","Náuseas o vómitos","Alucinaciones o ilusiones visuales, táctiles o auditivas transitorias","Agitación psicomotora","Ansiedad","Crisis comiciales tónico-clónicas"] },
+    { k:"C", t:"Malestar significativo o deterioro" },
+    { k:"D", t:"No se debe a enfermedad médica ni a otro trastorno mental" }
+  ],
+  spec:"Especificar «con alteraciones perceptivas». Intoxicación DSM-IV: consumo reciente + cambios desadaptativos + ≥1 de: lenguaje farfullante, incoordinación, marcha inestable, nistagmo, deterioro de atención o memoria, estupor o coma.",
+  dd:["Abstinencia de BZD","Encefalopatía de Wernicke / hepática","Hipoglucemia","TCE, hematoma subdural","Sepsis","Intoxicación por otras sustancias"],
+  mx:["CIWA-Ar para graduar y guiar el tratamiento","BZD de vida larga (diazepam; lorazepam si hepatopatía o anciano)","Tiamina, hidratación, corrección de iones (Mg, K, P), glucemia","Intoxicación: soporte, vigilar vía aérea; evitar BZD; haloperidol si agitación"],
+  tools:["ciwa","auditc"] },
+
+{ id:"dependencia", cat:"sustancias", t:"Dependencia y abuso de sustancias",
+  flash:"Dependencia: ≥3 de 7 en 12 meses. Abuso: ≥1 de 4 sin cumplir dependencia.",
+  alert:["Patología dual: valora trastorno mental y consumo a la vez","Opioides: miosis + depresión respiratoria → naloxona"],
+  blocks:[
+    { k:"Dep", t:"Dependencia: ≥3 en algún momento de un periodo de 12 meses", min:3, items:["Tolerancia (más cantidad o menos efecto)","Abstinencia (o consumo para aliviarla)","Consumo en mayor cantidad o más tiempo del pretendido","Deseo persistente o esfuerzos infructuosos de controlar el consumo","Mucho tiempo empleado en obtener, consumir o recuperarse","Reducción de actividades sociales, laborales o recreativas","Persistencia a pesar de conocer problemas físicos o psicológicos"] }
+  ],
+  notes:["<b>Abuso (DSM-IV)</b>: patrón desadaptativo con ≥1 en 12 meses, sin cumplir nunca dependencia: incumplimiento de obligaciones; consumo en situaciones peligrosas (conducción); problemas legales repetidos; consumo pese a problemas sociales o interpersonales.","Especificar dependencia con/sin dependencia fisiológica y remisión (temprana/sostenida, total/parcial, en entorno controlado, en terapéutica con agonistas)."],
+  mx:["Intervención breve motivacional","Derivar a CAID / UCA según comunidad","Alcohol: naltrexona, acamprosato, disulfiram, nalmefeno (desde especializada/AP)","Opioides: metadona o buprenorfina-naloxona en programas"],
+  dsm5:"Abuso y dependencia se fusionan en «trastorno por consumo»: ≥2 de 11 criterios (añade craving, quita problemas legales). Gravedad: leve 2-3, moderado 4-5, grave ≥6.",
+  tools:["auditc"] },
+
+/* ---------- PERSONALIDAD ---------- */
+{ id:"tlp", cat:"personalidad", t:"Trastorno límite de la personalidad",
+  flash:"Patrón de inestabilidad en relaciones, autoimagen y afectos + impulsividad marcada: ≥5 de 9 criterios.",
+  alert:["Autolesiones e intentos son frecuentes: valora SIEMPRE el riesgo en cada visita, aunque sea recurrente","Evita ingresos prolongados y la polifarmacia; actitud validante y límites claros"],
+  blocks:[
+    { k:"A", t:"≥5, desde el inicio de la edad adulta y en diversos contextos", min:5, items:[
+      "Esfuerzos frenéticos para evitar un abandono real o imaginado",
+      "Relaciones inestables e intensas, alternando idealización y devaluación",
+      "Alteración de la identidad: autoimagen o sentido de sí mismo inestable",
+      "Impulsividad en ≥2 áreas potencialmente dañinas (gastos, sexo, tóxicos, conducción, atracones)",
+      "Comportamientos, intentos o amenazas suicidas recurrentes, o automutilación",
+      "Inestabilidad afectiva por reactividad del ánimo (episodios de horas, rara vez días)",
+      "Sentimientos crónicos de vacío",
+      "Ira inapropiada e intensa o dificultad para controlarla",
+      "Ideación paranoide transitoria o síntomas disociativos graves relacionados con el estrés"] }
+  ],
+  dd:["Trastorno bipolar (episodios de días-semanas, no reactivos)","Depresión mayor","TEPT complejo","Consumo de sustancias","Otros TP (histriónico, narcisista, antisocial)"],
+  mx:["Valoración del riesgo y plan de seguridad","Contención verbal, validación, no confrontar","En crisis: fármaco sintomático puntual (BZD o antipsicótico a dosis bajas)","Derivar a psicoterapia específica (DBT, MBT)"] },
+
+/* ---------- TCA ---------- */
+{ id:"anorexia", cat:"tca", t:"Anorexia nerviosa",
+  flash:"Peso <85 % del esperado + miedo intenso a engordar + alteración de la imagen corporal + amenorrea.",
+  alert:["Criterios de ingreso: IMC <15, FC <40 lpm, hipotensión, hipotermia, alteraciones electrolíticas, pérdida rápida, rechazo total de ingesta, riesgo suicida","Riesgo de síndrome de realimentación (hipofosfatemia, hipopotasemia, hipomagnesemia)"],
+  blocks:[
+    { k:"A", t:"Rechazo a mantener el peso igual o por encima del mínimo normal (<85 % del esperable; IMC ≤17,5 orientativo)" },
+    { k:"B", t:"Miedo intenso a ganar peso o a engordar, aun estando por debajo del normal" },
+    { k:"C", t:"Alteración de la percepción del peso o la silueta, exagerada importancia en la autoevaluación o negación de la gravedad" },
+    { k:"D", t:"En mujeres pospuberales: amenorrea (≥3 ciclos consecutivos)" }
+  ],
+  spec:"Tipo restrictivo · tipo compulsivo/purgativo (atracones o purgas).",
+  dd:["Enfermedad médica (celiaquía, EII, hipertiroidismo, neoplasia, DM1)","Depresión con anorexia","TOC","Bulimia"],
+  mx:["Constantes, ECG (bradicardia, QTc), iones incluido fósforo y Mg, glucemia","Realimentación lenta con control de fósforo","Derivar a unidad de TCA; ingreso si criterios"],
+  dsm5:"Elimina la amenorrea y el umbral del 85 %; gravedad según IMC (leve ≥17, moderado 16-16,99, grave 15-15,99, extremo <15).",
+  tools:["qtc"] },
+
+{ id:"bulimia", cat:"tca", t:"Bulimia nerviosa",
+  flash:"Atracones + conductas compensatorias ≥2 veces/semana durante 3 meses + autoevaluación influida por peso/silueta.",
+  alert:["Vómitos/laxantes/diuréticos: hipopotasemia, alcalosis metabólica, arritmias","Valorar riesgo suicida y consumo"],
+  blocks:[
+    { k:"A", t:"Atracones recurrentes: ingesta en poco tiempo de cantidad superior a lo normal + sensación de pérdida de control" },
+    { k:"B", t:"Conductas compensatorias inapropiadas (vómitos, laxantes, diuréticos, ayuno, ejercicio excesivo)" },
+    { k:"C", t:"Atracones y conductas compensatorias ≥2 veces por semana durante 3 meses" },
+    { k:"D", t:"Autoevaluación exageradamente influida por el peso y la silueta" },
+    { k:"E", t:"No aparece exclusivamente durante episodios de anorexia nerviosa" }
+  ],
+  spec:"Tipo purgativo · tipo no purgativo.",
+  dd:["Anorexia tipo purgativo","Trastorno por atracón (sin compensatorias)","Depresión atípica","TLP"],
+  mx:["Iones (K), gasometría venosa, ECG","Derivar a unidad de TCA; fluoxetina 60 mg + TCC"],
+  dsm5:"Frecuencia mínima de 1 vez por semana durante 3 meses." }
+];
+
+/* ============ DATOS: HERRAMIENTAS ============ */
+const YN = [[0,"No"],[1,"Sí"]];
+const FREQ = [[0,"Nunca"],[1,"Varios días"],[2,"Más de la mitad"],[3,"Casi todos los días"]];
+const r = (lvl, text) => ({ lvl, text });
+
+const TOOLS = [
+{ id:"phq9", t:"PHQ-9", sub:"Depresión · últimas 2 semanas", opts:FREQ, items:[
+  "Poco interés o placer en hacer cosas","Sentirse decaído, deprimido o sin esperanza","Problemas para dormir o dormir demasiado","Cansancio o poca energía","Poco apetito o comer en exceso","Sentirse mal consigo mismo, fracasado o haber fallado a su familia","Dificultad para concentrarse (leer, ver la televisión)","Moverse o hablar tan despacio que otros lo notan, o lo contrario: inquieto","Pensamientos de que estaría mejor muerto o de hacerse daño"],
+  max:27, interp:(s,a)=>{
+    let o = s<5?r("ok","Mínima (0-4)"):s<10?r("ok","Leve (5-9)"):s<15?r("warn","Moderada (10-14)"):s<20?r("bad","Moderadamente grave (15-19)"):r("bad","Grave (20-27)");
+    if (a[8]>0) o = r("bad", o.text+" · ⚠ Ítem 9 positivo: valorar riesgo suicida (C-SSRS)");
+    return o; } },
+{ id:"gad7", t:"GAD-7", sub:"Ansiedad · últimas 2 semanas", opts:FREQ, items:[
+  "Sentirse nervioso, ansioso o con los nervios de punta","No poder dejar de preocuparse o controlar la preocupación","Preocuparse demasiado por diferentes cosas","Dificultad para relajarse","Tan inquieto que es difícil permanecer sentado","Molestarse o irritarse fácilmente","Sentir miedo como si algo terrible fuera a pasar"],
+  max:21, interp:s=> s<5?r("ok","Mínima (0-4)"):s<10?r("ok","Leve (5-9)"):s<15?r("warn","Moderada (10-14) · probable TAG (≥10)"):r("bad","Grave (15-21)") },
+{ id:"cssrs", t:"C-SSRS (cribado)", sub:"Columbia · riesgo suicida · último mes", defaultZero:true, items:[
+  {q:"¿Ha deseado estar muerto o poder dormirse y no despertar?",o:YN},
+  {q:"¿Ha tenido realmente la idea de suicidarse?",o:YN},
+  {q:"¿Ha pensado en cómo llevarlo a cabo?",o:YN,h:"Preguntar 3-5 solo si la 2 es «Sí»"},
+  {q:"¿Ha tenido intención de actuar según estas ideas?",o:YN},
+  {q:"¿Ha empezado a elaborar o ha elaborado los detalles de cómo suicidarse? ¿Tiene intención de llevarlo a cabo?",o:YN},
+  {q:"¿Ha hecho, empezado o preparado algo para terminar con su vida? (alguna vez)",o:[[0,"No"],[1,"Sí, hace >3 meses"],[2,"Sí, últimos 3 meses"]]}],
+  noScore:true, interp:(s,a)=>{
+    if (a[3]||a[4]||a[5]===2) return r("bad","RIESGO ALTO · no dejar solo, retirar medios, valoración psiquiátrica inmediata / ingreso");
+    if (a[2]||a[5]===1) return r("warn","RIESGO MODERADO · valoración por psiquiatría, plan de seguridad, seguimiento estrecho");
+    if (a[0]||a[1]) return r("ok","RIESGO BAJO · plan de seguridad, recursos (024), seguimiento");
+    return r("ok","Cribado negativo"); } },
+{ id:"sad", t:"SAD PERSONS", sub:"Riesgo suicida · orientativa (baja validez predictiva aislada)", defaultZero:true, opts:YN, items:[
+  "Sexo masculino","Edad <19 o >45 años","Depresión","Intento previo","Abuso de alcohol (Ethanol)","Pérdida del pensamiento racional (psicosis, deterioro)","Falta de apoyo social","Plan organizado","Sin pareja estable (No spouse)","Enfermedad somática (Sickness)"],
+  max:10, interp:s=> s<=2?r("ok","0-2: alta con seguimiento ambulatorio"):s<=4?r("warn","3-4: seguimiento estrecho, considerar ingreso"):s<=6?r("bad","5-6: considerar seriamente el ingreso"):r("bad","7-10: ingreso (involuntario si es preciso)") },
+{ id:"ciwa", t:"CIWA-Ar", sub:"Abstinencia alcohólica · reevaluar cada 1-4 h", items:[
+  {q:"Náuseas / vómitos",o:seq(7),h:"0 nada · 1 leves sin vómito · 4 náuseas intermitentes con arcadas · 7 constantes, vómitos"},
+  {q:"Temblor (brazos extendidos, dedos separados)",o:seq(7),h:"0 ninguno · 1 no visible, se palpa · 4 moderado · 7 grave aun sin extender"},
+  {q:"Sudoración paroxística",o:seq(7),h:"0 nada · 1 palmas húmedas · 4 gotas en la frente · 7 empapado"},
+  {q:"Ansiedad",o:seq(7),h:"0 tranquilo · 1 leve · 4 moderada o en guardia · 7 equivalente a pánico"},
+  {q:"Agitación",o:seq(7),h:"0 normal · 1 algo más activo · 4 inquieto · 7 deambula o se agita sin parar"},
+  {q:"Alteraciones táctiles (picor, hormigueo, bichos)",o:seq(7),h:"0 no · 1-3 leves-moderadas · 4-5 alucinaciones moderadas-graves · 6-7 extremas/continuas"},
+  {q:"Alteraciones auditivas",o:seq(7),h:"0 no · 1-3 sonidos molestos · 4-5 alucinaciones · 6-7 continuas"},
+  {q:"Alteraciones visuales (luz, colores)",o:seq(7),h:"0 no · 1-3 sensibilidad a la luz · 4-5 alucinaciones · 6-7 continuas"},
+  {q:"Cefalea / sensación de presión",o:seq(7),h:"0 no · 1 muy leve · 4 moderadamente intensa · 7 extremadamente intensa"},
+  {q:"Orientación / sensorio",o:seq(4),h:"0 orientado · 1 no puede sumar en serie · 2 desorientado en fecha ≤2 días · 3 >2 días · 4 en lugar o persona"}],
+  max:67, interp:s=> s<=8?r("ok","≤8: abstinencia mínima · no suele precisar BZD"):s<=15?r("warn","9-15: moderada · BZD según pauta"):r("bad","≥16: grave · riesgo de convulsiones / delirium tremens, BZD y monitorización") },
+{ id:"auditc", t:"AUDIT-C", sub:"Consumo de riesgo de alcohol", items:[
+  {q:"¿Con qué frecuencia consume alguna bebida alcohólica?",o:[[0,"Nunca"],[1,"≤1/mes"],[2,"2-4/mes"],[3,"2-3/semana"],[4,"≥4/semana"]]},
+  {q:"¿Cuántas consumiciones toma en un día de consumo normal?",o:[[0,"1-2"],[1,"3-4"],[2,"5-6"],[3,"7-9"],[4,"≥10"]]},
+  {q:"¿Con qué frecuencia toma 6 o más bebidas en una ocasión?",o:[[0,"Nunca"],[1,"<1/mes"],[2,"Mensual"],[3,"Semanal"],[4,"A diario"]]}],
+  max:12, sex:true, interp:(s,a,sex)=> s >= (sex==="m"?4:5) ? r("warn",`Positivo (≥${sex==="m"?4:5} en ${sex==="m"?"mujeres":"hombres"}): consumo de riesgo → intervención breve / AUDIT completo`) : r("ok","Negativo") },
+{ id:"cam", t:"CAM", sub:"Confusion Assessment Method · delirium", defaultZero:true, noScore:true, opts:YN, items:[
+  "1. Inicio agudo y curso fluctuante","2. Inatención (se distrae, no sigue la conversación)","3. Pensamiento desorganizado (incoherente, ilógico)","4. Nivel de conciencia alterado (vigilante, letárgico, estuporoso)"],
+  interp:(s,a)=> (a[0]&&a[1]&&(a[2]||a[3])) ? r("bad","CAM POSITIVO: delirium (1 + 2 + 3 o 4) → buscar causa orgánica") : r("ok","CAM negativo (requiere 1 + 2 + 3 o 4)") },
+{ id:"fourAT", t:"4AT", sub:"Delirium y deterioro cognitivo · rápido", items:[
+  {q:"Alerta (observar)",o:[[0,"Normal"],[4,"Alterado (somnoliento o hiperalerta)"]]},
+  {q:"AMT4: edad, fecha de nacimiento, lugar, año actual",o:[[0,"Sin errores"],[1,"1 error"],[2,"≥2 errores o no evaluable"]]},
+  {q:"Meses del año al revés (empezando por diciembre)",o:[[0,"≥7 meses correctos"],[1,"Empieza pero <7 o se niega"],[2,"No evaluable"]]},
+  {q:"Cambio agudo o curso fluctuante (atención, cognición, otros) en las últimas 2 semanas",o:[[0,"No"],[4,"Sí"]]}],
+  max:12, interp:s=> s>=4?r("bad","≥4: posible delirium ± deterioro cognitivo"):s>=1?r("warn","1-3: posible deterioro cognitivo"):r("ok","0: delirium o deterioro grave improbables") },
+{ id:"bush", t:"Bush-Francis (cribado)", sub:"Catatonía · 14 primeros ítems", defaultZero:true, opts:YN, items:[
+  "Excitación (hiperactividad sin propósito)","Inmovilidad / estupor","Mutismo","Mirada fija","Posturas / catalepsia","Muecas","Ecopraxia / ecolalia","Estereotipias","Manierismos","Verbigeración","Rigidez","Negativismo","Flexibilidad cérea","Retraimiento (no come ni bebe)"],
+  max:14, interp:s=> s>=2?r("bad",`Cribado POSITIVO (${s} ítems): sospecha de catatonía → test de lorazepam, escala completa, descartar SNM`):r("ok","Cribado negativo (<2 ítems)") },
+{ id:"hunter", t:"Criterios de Hunter", sub:"Síndrome serotoninérgico · requiere fármaco serotoninérgico", defaultZero:true, noScore:true, opts:YN, items:[
+  "Toma de fármaco serotoninérgico","Clonus espontáneo","Clonus inducible","Clonus ocular","Agitación","Diaforesis","Temblor","Hiperreflexia","Hipertonía","Temperatura >38 °C"],
+  interp:(s,a)=>{
+    const [f,cs,ci,co,ag,di,tr,hr,ht,t] = a;
+    const ok = cs || (ci&&(ag||di)) || (co&&(ag||di)) || (tr&&hr) || (ht&&t&&(co||ci));
+    if (!f) return r("na","Exige exposición a un agente serotoninérgico");
+    return ok ? r("bad","Cumple criterios de Hunter: síndrome serotoninérgico") : r("ok","No cumple criterios de Hunter"); } },
+{ id:"rass", t:"RASS", sub:"Richmond Agitation-Sedation Scale · selecciona el nivel", noScore:true, items:[
+  {q:"Nivel observado",o:[[4,"+4 Combativo"],[3,"+3 Muy agitado"],[2,"+2 Agitado"],[1,"+1 Inquieto"],[0,"0 Alerta y tranquilo"],[-1,"−1 Somnoliento (>10 s con la voz)"],[-2,"−2 Sedación ligera (<10 s)"],[-3,"−3 Sedación moderada (se mueve a la voz, sin contacto visual)"],[-4,"−4 Sedación profunda (solo responde al estímulo físico)"],[-5,"−5 No despertable"]]}],
+  interp:(s,a)=>{ const v=a[0]; return v>=3?r("bad","Agitación grave: riesgo para sí/otros"):v>=1?r("warn","Agitación: desescalada / medicación oral"):v>=-2?r("ok","Objetivo habitual tras sedación (0 a −2)"):r("bad","Sedación profunda: vigilar vía aérea y constantes"); } },
+{ id:"qtc", t:"QTc", sub:"Calculadora Bazett / Fridericia", custom:"qtc" },
+{ id:"bzd", t:"Equivalencias BZD", sub:"Aproximadas, a diazepam 10 mg", custom:"bzd" },
+{ id:"litio", t:"Litio", sub:"Niveles y toxicidad", custom:"litio" }
+];
+function seq(n){ return Array.from({length:n+1},(_,i)=>[i,String(i)]); }
+
+/* ============ DATOS: CHECKLISTS ============ */
+const CHECKLISTS = [
+{ id:"valoracion", t:"Valoración de cada paciente", persist:false, groups:[
+  { g:"Inicio", items:[
+    ["Seguridad: objetos peligrosos fuera, puerta cerca, aviso al equipo si riesgo"],
+    ["Motivo de consulta, quién lo trae y si viene voluntario"],
+    ["Constantes + glucemia capilar"],
+    ["Analítica básica, tóxicos en orina y ECG si se va a medicar"] ]},
+  { g:"Anamnesis y exploración", items:[
+    ["Síntomas actuales y tiempo de evolución"],
+    ["Antecedentes psiquiátricos y médicos, ingresos previos"],
+    ["Fármacos actuales y adherencia"],
+    ["Consumo de alcohol y tóxicos"],
+    ["Examen del estado mental","Aspecto, conducta, lenguaje, ánimo/afecto, curso y contenido del pensamiento, percepción, conciencia/orientación, juicio e insight"],
+    ["Causa orgánica descartada","Delirium, infección, metabólico, TCE, tóxicos, fármacos; sospecha si >40 años, focalidad, alucinaciones visuales"] ]},
+  { g:"Riesgo", items:[
+    ["Riesgo autolítico: ideación, plan, medios, intentos previos"],
+    ["Riesgo heteroagresivo: amenazas, armas, delirio con diana"],
+    ["Desprotección: autocuidado, apoyo real esta noche"],
+    ["Información de familia/acompañantes (con permiso)"] ]},
+  { g:"Decisión", items:[
+    ["Comentado con el adjunto"],
+    ["Destino: alta con plan · observación · ingreso voluntario · involuntario (art. 763 LEC)"],
+    ["Plan de seguridad y teléfonos (024 / 112) si alta"],
+    ["Cita/derivación: CSM, AP, CAID"],
+    ["Documentación completa en la historia"] ]}
+]},
+{ id:"apps", t:"Apps y herramientas externas", persist:true, groups:[
+  { g:"Calculadoras y referencia", items:[
+    ["MDCalc","Escalas y calculadoras clínicas (CIWA-Ar, QTc, PHQ-9…) · web y app","https://www.mdcalc.com"],
+    ["CIMA (AEMPS)","Fichas técnicas oficiales en España · app «aempsCIMA»","https://cima.aemps.es"],
+    ["Medscape","Fármacos, dosis e interacciones · app gratuita","https://reference.medscape.com"],
+    ["Comprobador de interacciones Drugs.com","Interacciones entre fármacos","https://www.drugs.com/drug_interactions.html"],
+    ["CredibleMeds","Fármacos que prolongan el QT (antipsicóticos, citalopram…)","https://www.crediblemeds.org"],
+    ["e-lactancia","Compatibilidad de fármacos con lactancia (APILAM)","https://www.e-lactancia.org"] ]},
+  { g:"Guías", items:[
+    ["GuíaSalud (SNS)","GPC de depresión, conducta suicida, esquizofrenia, TLP, TCA, ansiedad","https://portal.guiasalud.es"],
+    ["Protocolos del servicio / hospital","Sedación, contención, ingreso involuntario: localízalos el primer día"],
+    ["NICE: guías de salud mental","Depresión, bipolar, psicosis, autolesión","https://www.nice.org.uk/guidance/conditions-and-diseases/mental-health-behavioural-and-neurodevelopmental-conditions"],
+    ["Maudsley Prescribing Guidelines / Stahl","Psicofarmacología (libro o app de pago)"] ]},
+  { g:"Teléfonos para el paciente", items:[
+    ["024 · Línea de atención a la conducta suicida","24 h, gratuita y confidencial"],
+    ["112 · Emergencias"],
+    ["016 · Violencia de género","No deja rastro en la factura"],
+    ["717 003 717 · Teléfono de la Esperanza","Apoyo emocional 24 h"] ]},
+  { g:"Calculadoras de esta página", items: TOOLS.map(t=>[t.t, t.sub, "#tool:"+t.id]) }
+]},
+{ id:"medicar", t:"Antes de medicar / al alta", persist:false, groups:[
+  { g:"Antes de medicar", items:[
+    ["Alergias e interacciones revisadas"],
+    ["ECG / QTc si antipsicótico (o citalopram/escitalopram)"],
+    ["Embarazo descartado si mujer en edad fértil"],
+    ["Función renal y hepática si litio, BZD o ancianos"],
+    ["Ofrecida vía oral antes que IM"],
+    ["Olanzapina IM sin BZD parenteral"] ]},
+  { g:"Al alta", items:[
+    ["Riesgo reevaluado y documentado"],
+    ["Plan de seguridad entregado"],
+    ["Retirada de medios letales hablada con la familia"],
+    ["Cantidad de fármaco limitada si hay riesgo de sobredosis"],
+    ["Cita concertada (CSM/AP) e informe entregado"] ]}
+]}
+];
+
+/* ============ DATOS: CHULETA (guía de psiquiatría para el residente de MFyC) ============ */
+// rows: [etiqueta, contenido (string o array de viñetas), clase de color: dx | tto | ojo | ""]
+const CHULETA = [
+{ id:"ch-entrevista", t:"Entrevista y examen del estado mental", cat:"urgencia", rows:[
+  ["Pasos", ["Seguridad primero · motivo y quién lo trae (¿voluntario?)","Constantes, analítica básica, ECG si se va a medicar","Antecedentes, fármacos y adherencia, tóxicos, intentos previos, apoyo social","Hablar con la familia (con permiso)"], ""],
+  ["EEM", "Apariencia y conducta · actitud · psicomotricidad · lenguaje · afecto/ánimo · pensamiento (curso y contenido: delirios, ideación suicida) · sensopercepción · conciencia/orientación · atención · memoria · juicio e insight", "dx"],
+  ["Orgánico", ["Delirium, hipo/hipertiroidismo, déficit de B12/folato","Fármacos: corticoides, levetiracetam, isotretinoína, interferón","Tóxicos, epilepsia, tumores, demencia incipiente, apnea del sueño","Sospecha si: primer episodio >40 años, focalidad, alteración de conciencia, alucinaciones visuales"], "ojo"],
+  ["Cribados", "PHQ-2/9 (depresión) · GAD-7 (ansiedad) · AUDIT-C / CAGE (alcohol) · MoCA / MMSE / Mini-Cog (cognición) · C-SSRS / SAD PERSONS (suicidio) · Edimburgo (posparto)", ""],
+  ["Pregunta", ["¿Has pensado en hacerte daño o hacer daño a alguien?","¿Tomas tu medicación? ¿Cuál exactamente?","¿Alcohol u otras sustancias?","¿Duermes? ¿Noches sin dormir?","¿Oyes voces? ¿Qué te dicen?","¿Quién te espera en casa esta noche?","¿Te has intentado quitar la vida alguna vez?"], ""]
+ ], tools:["phq9","gad7","auditc","fourAT"] },
+
+{ id:"ch-suicidio", t:"Conducta suicida", cat:"urgencia", link:"suicida", rows:[
+  ["Clave", "Preguntar directamente NO aumenta el riesgo. Documentar: ideación (pasiva/activa), plan, acceso a medios, intencionalidad, intentos previos, protectores, apoyo social.", "dx"],
+  ["Riesgo", ["Intento previo (el más importante)","Trastorno mental: depresión, bipolar, esquizofrenia, consumo, TP","Varón mayor, soledad, enfermedad crónica o dolorosa","Pérdida reciente, acceso a medios letales, impulsividad, desesperanza"], "ojo"],
+  ["Decide", ["ALTO (plan estructurado, intención, medios, desesperanza) → urgencias hospitalarias, no dejar solo","BAJO → plan de seguridad, familia, seguimiento próximo"], "tto"],
+  ["Plan", "Señales de alarma · estrategias propias · contactos de apoyo · restringir medios · 024 y 112", ""],
+  ["Ojo", ["Intoxicación medicamentosa: primero lo somático, después lo psiquiátrico","Ingreso involuntario: art. 763 LEC (juzgado en 24 h)"], "ojo"]
+ ], tools:["cssrs","sad"] },
+
+{ id:"ch-agitacion", t:"Agitación", cat:"urgencia", link:"agitacion", rows:[
+  ["Primero", "Descartar orgánico: hipoglucemia, hipoxia, delirium, intoxicación/abstinencia, TCE", "ojo"],
+  ["Pasos", "Contención verbal y ambiente seguro → fármaco oral → IM si no coopera → contención mecánica como último recurso (orden médica, monitorización, registro)", ""],
+  ["VO", "Risperidona, olanzapina, lorazepam", "tto"],
+  ["IM", "Haloperidol + (biperideno o prometazina) · olanzapina IM (NO con BZD IM) · midazolam · lorazepam", "tto"],
+  ["EPS", "Distonía aguda: biperideno IM/IV · Acatisia: reducir dosis, propranolol", ""]
+ ], tools:["rass","qtc"] },
+
+{ id:"ch-sss", t:"Serotoninérgico vs neuroléptico maligno", cat:"urgencia", link:"sns_snm", rows:[
+  ["Regla", "Clonus = serotonina · rigidez en tubo de plomo = neuroléptico maligno", "dx"],
+  ["SS", "ISRS, IMAO, tramadol, linezolid, litio, triptanes (combinaciones) · horas · clonus, hiperreflexia, temblor, diarrea, midriasis, hipertermia, agitación → suspender, BZD, ciproheptadina, soporte", ""],
+  ["SNM", "Antipsicóticos o retirada de L-DOPA · días-semanas · rigidez, fiebre alta, disautonomía, alteración de conciencia, CK ↑ → suspender, UCI, dantroleno/bromocriptina, hidratación", ""]
+ ], tools:["hunter"] },
+
+{ id:"ch-depresion", t:"Depresión mayor", cat:"afectivo", link:"edm", rows:[
+  ["Dx", "≥5 de 9 síntomas ≥2 semanas; obligatorio ánimo deprimido o anhedonia. Leve / moderada / grave (± psicosis). Especificadores: melancólica, atípica, ansiosa, estacional, posparto.", "dx"],
+  ["DD", "Bipolar (preguntar SIEMPRE por euforia/hipomanía antes del antidepresivo) · duelo · adaptativo · hipotiroidismo · demencia (pseudodemencia)", "ojo"],
+  ["Leve", "Psicoeducación, activación conductual, ejercicio, higiene del sueño, seguimiento; TCC si disponible", "tto"],
+  ["Mod-grave", ["ISRS 1.ª línea: sertralina, escitalopram, citalopram, fluoxetina","Alternativas: venlafaxina, duloxetina, mirtazapina, bupropión, vortioxetina","Dosis bajas al inicio · valorar a las 4-6 semanas · mantener 6-12 meses tras remisión (más si recurrente)"], "tto"],
+  ["Resistente", "Fracaso de ≥2 antidepresivos a dosis y tiempo adecuados → derivar (potenciación con litio/aripiprazol/quetiapina, esketamina, TEC)", ""],
+  ["EA ISRS", "Náuseas, disfunción sexual, hiponatremia (ancianos), sangrado (con AINE/anticoagulantes), QT (citalopram máx. 20 mg y escitalopram máx. 10 mg en >65 años), serotoninérgico, discontinuación", "ojo"],
+  ["Ojo", "<25 años: vigilar activación e ideación suicida las primeras semanas", "ojo"]
+ ], tools:["phq9"] },
+
+{ id:"ch-bipolar", t:"Trastorno bipolar", cat:"afectivo", link:"mania", rows:[
+  ["Dx", "Tipo I: ≥1 manía (≥1 semana o ingreso) · Tipo II: hipomanía (≥4 días) + depresión mayor", "dx"],
+  ["Manía", "Euforia/irritabilidad, grandiosidad, menos necesidad de dormir, logorrea, fuga de ideas, distraibilidad, más actividad, conductas de riesgo", ""],
+  ["Tto", ["Litio (referencia): litemia 0,6-1,0 mEq/L; controlar función renal, tiroidea y calcio","Valproato: evitar en mujeres en edad fértil (teratógeno)","Lamotrigina: mantenimiento, polo depresivo; titulación lenta (Stevens-Johnson)","Atípicos: quetiapina, olanzapina, aripiprazol, risperidona"], "tto"],
+  ["Litio", "Toxicidad con AINE, IECA/ARA-II, tiazidas, deshidratación → temblor grueso, vómitos, diarrea, ataxia, disartria", "ojo"],
+  ["Ojo", "Evitar antidepresivos en monoterapia (viraje y ciclación rápida)", "ojo"]
+ ], tools:["qtc"], extraTools:["litio"] },
+
+{ id:"ch-psicosis", t:"Esquizofrenia y psicosis", cat:"psicosis", link:"esquizo", rows:[
+  ["Síntomas", "Positivos: delirios, alucinaciones, desorganización · Negativos: abulia, aplanamiento, alogia, retraimiento · Cognitivos", "dx"],
+  ["Duración", "≥1 mes de síntomas y ≥6 meses de alteración = esquizofrenia · <6 meses = esquizofreniforme · <1 mes = psicótico breve", "dx"],
+  ["1.er ep.", "Analítica, tóxicos en orina, neuroimagen si indicado; derivación preferente. Descartar psicosis tóxica y orgánica (anti-NMDA en joven con psicosis + crisis + discinesias)", "ojo"],
+  ["Tto", "Atípicos 1.ª línea: risperidona, olanzapina, aripiprazol, paliperidona · clozapina si resistencia (2 fracasos) · depot si mala adherencia", "tto"],
+  ["EA", "Extrapiramidales (distonía, parkinsonismo, acatisia, discinesia tardía) · metabólico (peso, glucosa, lípidos) · hiperprolactinemia · QT · agranulocitosis (clozapina: hemogramas) · SNM", "ojo"],
+  ["AP", "Salud física (mortalidad cardiovascular), control metabólico, vacunas, tabaco, detectar recaídas", ""]
+ ], tools:["qtc","bush"] },
+
+{ id:"ch-ansiedad", t:"Ansiedad: TAG y pánico", cat:"ansiedad", link:"panico", rows:[
+  ["TAG", "Preocupación excesiva ≥6 meses + síntomas somáticos", "dx"],
+  ["Pánico", "Crisis recurrentes inesperadas con miedo a nuevas crisis · también fobia social, agorafobia, fobias específicas", "dx"],
+  ["Orgánico", "Hipertiroidismo, feocromocitoma, arritmias, asma/EPOC, cafeína, abstinencia", "ojo"],
+  ["Tto", "Psicoeducación, TCC · ISRS/IRSN (sertralina, escitalopram, venlafaxina, duloxetina) · pregabalina en TAG · buspirona, hidroxizina", "tto"],
+  ["BZD", "Solo 2-4 semanas, dosis mínima. Riesgo: dependencia, caídas, deterioro cognitivo, conducción. Retirada: −5-10 % cada 1-2 semanas (más lenta si uso prolongado)", "ojo"]
+ ], tools:["gad7"], extraTools:["bzd"] },
+
+{ id:"ch-toc", t:"TOC y TEPT", cat:"ansiedad", link:"tept", rows:[
+  ["TOC", "Obsesiones y compulsiones que consumen tiempo o interfieren → ISRS a dosis altas + TCC con exposición y prevención de respuesta", "dx"],
+  ["TEPT", "Trauma + reexperimentación, evitación, alteraciones cognitivas y del ánimo, hiperactivación, >1 mes", "dx"],
+  ["Tto TEPT", "Terapia centrada en el trauma (TCC, EMDR); ISRS (sertralina, paroxetina)", "tto"]
+ ] },
+
+{ id:"ch-delirium", t:"Delirium", cat:"organico", link:"delirium", rows:[
+  ["Clave", "Inicio agudo, curso fluctuante, inatención, alteración de conciencia. El hipoactivo es el más infradiagnosticado", "dx"],
+  ["Causas", "Infección, fármacos (anticolinérgicos, BZD, opioides), retención urinaria, estreñimiento, deshidratación, dolor, metabólico", "ojo"],
+  ["Tto", "Tratar la causa · medidas no farmacológicas · haloperidol a dosis baja solo si agitación grave", "tto"]
+ ], tools:["cam","fourAT"] },
+
+{ id:"ch-demencia", t:"Demencia y psicogeriatría", cat:"organico", rows:[
+  ["Dx", "Deterioro cognitivo adquirido con pérdida de autonomía", "dx"],
+  ["Tipos", "Alzheimer (memoria) · vascular · cuerpos de Lewy (alucinaciones visuales, fluctuaciones, parkinsonismo, sensibilidad a neurolépticos) · frontotemporal (conducta)", ""],
+  ["Conducta", "Medidas no farmacológicas primero. Antipsicóticos ↑ mortalidad en demencia: dosis mínima, tiempo corto", "tto"],
+  ["Ojo", "Evitar anticolinérgicos y BZD en mayores (STOPP/START, Beers)", "ojo"]
+ ], tools:["fourAT"] },
+
+{ id:"ch-insomnio", t:"Insomnio", cat:"organico", rows:[
+  ["1.ª línea", "Higiene del sueño, control de estímulos, restricción del sueño, TCC-I", "tto"],
+  ["Fármacos", "Zolpidem, zopiclona, lormetazepam solo cortos periodos · melatonina de liberación prolongada en ≥55 años · trazodona/mirtazapina a dosis bajas si depresión · doxepina a dosis baja", "tto"],
+  ["Descartar", "Apnea del sueño, piernas inquietas, depresión, ansiedad, fármacos, cafeína", "ojo"]
+ ] },
+
+{ id:"ch-alcohol", t:"Alcohol", cat:"sustancias", link:"oh", rows:[
+  ["Cribado", "AUDIT-C + intervención breve", ""],
+  ["Abstinencia", "6-24 h: temblor, sudoración, taquicardia · delirium tremens 48-96 h: confusión, alucinaciones, fiebre, convulsiones · graduar con CIWA-Ar", "dx"],
+  ["Tto", "BZD (diazepam, clordiazepóxido; lorazepam si hepatopatía) · tiamina ANTES de glucosa · hidratación", "tto"],
+  ["Mant.", "Naltrexona, acamprosato, disulfiram, nalmefeno, baclofeno (fuera de indicación)", ""]
+ ], tools:["ciwa","auditc"] },
+
+{ id:"ch-drogas", t:"Otras sustancias", cat:"sustancias", link:"dependencia", rows:[
+  ["Opioides", "Intoxicación: miosis + depresión respiratoria → naloxona · mantenimiento: metadona, buprenorfina-naloxona", "ojo"],
+  ["Estimul.", "Cannabis, cocaína, anfetaminas: psicosis tóxica, ansiedad, riesgo cardiovascular", ""],
+  ["Tabaco", "Intervención breve, vareniclina, TSN, bupropión", "tto"],
+  ["Dual", "Abordar a la vez el trastorno mental y el consumo", ""]
+ ] },
+
+{ id:"ch-tlp", t:"Trastorno límite de la personalidad", cat:"personalidad", link:"tlp", rows:[
+  ["Clave", "Inestabilidad afectiva e interpersonal, impulsividad, autolesiones, miedo al abandono", "dx"],
+  ["Tto", "Psicoterapia (DBT, MBT); fármacos sintomáticos limitados", "tto"],
+  ["Actitud", "Validante, con límites claros y coherentes", ""]
+ ] },
+
+{ id:"ch-tca", t:"Trastornos de la conducta alimentaria", cat:"tca", link:"anorexia", rows:[
+  ["Anorexia", "IMC bajo, miedo a engordar, distorsión de la imagen", "dx"],
+  ["Ingreso", "IMC <15, bradicardia <40 lpm, hipotensión, alteraciones electrolíticas, pérdida rápida", "ojo"],
+  ["Ojo", "Síndrome de realimentación (hipofosfatemia)", "ojo"],
+  ["Bulimia", "Atracones + conductas compensatorias → fluoxetina 60 mg + TCC · vigilar hipopotasemia", "tto"]
+ ] },
+
+{ id:"ch-infancia", t:"Infancia y adolescencia", cat:"personalidad", rows:[
+  ["TDAH", "Inatención/hiperactividad, inicio <12 años, en varios ámbitos → metilfenidato, lisdexanfetamina, atomoxetina", "dx"],
+  ["TEA", "Cribado M-CHAT (16-30 meses) → atención temprana", ""],
+  ["Adolesc.", "Autolesiones, bullying, ciberacoso, conducta alimentaria, consumo", "ojo"]
+ ] },
+
+{ id:"ch-perinatal", t:"Perinatal", cat:"afectivo", rows:[
+  ["Depresión", "Posparto: Edimburgo ≥10-13", "dx"],
+  ["Urgencia", "Psicosis puerperal → ingreso", "ojo"],
+  ["Embarazo", "Sertralina suele ser razonable · evitar valproato y paroxetina · litio con control · consultar psiquiatría perinatal", "tto"]
+ ] },
+
+{ id:"ch-somato", t:"Síntomas somáticos, adaptativo y duelo", cat:"ansiedad", link:"adaptativo", rows:[
+  ["Somáticos", "Frecuentes en AP: relación terapéutica estable, citas programadas, evitar pruebas innecesarias", ""],
+  ["Adapt./duelo", "Los más comunes en AP: escucha, tiempo, evitar medicalizar", "tto"]
+ ] },
+
+{ id:"ch-farmaco", t:"Psicofarmacología rápida", cat:"urgencia", rows:[
+  ["", "<table class='t'><tr><th>Grupo</th><th>Claves</th></tr>"+
+    "<tr><td><b>ISRS</b><br>sertralina, escitalopram, fluoxetina, paroxetina</td><td>1.ª línea. Paroxetina: más discontinuación y anticolinérgica. Fluoxetina: inhibe CYP2D6</td></tr>"+
+    "<tr><td><b>IRSN</b><br>venlafaxina, duloxetina</td><td>Venlafaxina sube la TA. Duloxetina: dolor neuropático</td></tr>"+
+    "<tr><td><b>Otros</b><br>mirtazapina, bupropión, vortioxetina, trazodona</td><td>Mirtazapina: sueño, apetito, peso. Bupropión: sin disfunción sexual; riesgo convulsivo</td></tr>"+
+    "<tr><td><b>Tricíclicos</b><br>amitriptilina, nortriptilina</td><td>Sobredosis letal (arritmias). Dolor neuropático, profilaxis de migraña</td></tr>"+
+    "<tr><td><b>Estabilizadores</b><br>litio, valproato, lamotrigina, carbamazepina</td><td>Litio: litemia, riñón, tiroides. Valproato: teratógeno. Carbamazepina: interacciones, hiponatremia</td></tr>"+
+    "<tr><td><b>Antipsicóticos</b><br>risperidona, olanzapina, quetiapina, aripiprazol, haloperidol, clozapina</td><td>Metabólico, QT, extrapiramidal. Clozapina: hemogramas</td></tr>"+
+    "<tr><td><b>BZD</b><br>lorazepam, diazepam, alprazolam, clonazepam</td><td>Cortos periodos. Retirada gradual</td></tr></table>", ""],
+  ["Interacc.", ["ISRS + AINE → sangrado","ISRS/IRSN + tramadol o triptanes → serotoninérgico","Litio + AINE/IECA/tiazidas → toxicidad","Fluoxetina/paroxetina + tamoxifeno → menor eficacia","Antipsicóticos/ISRS + otros fármacos que alargan el QT"], "ojo"]
+ ], tools:["qtc"], extraTools:["bzd","litio"] },
+
+{ id:"ch-derivar", t:"Cuándo derivar desde AP", cat:"urgencia", rows:[
+  ["Hoy", "Riesgo suicida alto · psicosis aguda o manía · agitación · catatonía · anorexia grave · delirium sin causa clara · psicosis puerperal", "ojo"],
+  ["Preferente", "Primer episodio psicótico · sospecha de bipolar · depresión resistente o con psicosis · TOC grave · TCA · consumo con patología dual", "dx"],
+  ["Ordinaria", "Ansiedad o depresión sin respuesta tras 2 líneas · trastorno de personalidad · TEPT · TDAH · dudas diagnósticas", "tto"]
+ ] },
+
+{ id:"ch-legal", t:"Aspectos ético-legales", cat:"urgencia", link:"legal", rows:[
+  ["Clave", "Capacidad de decidir, consentimiento informado, confidencialidad", "dx"],
+  ["Ingreso", "Involuntario: art. 763 LEC · tratamiento ambulatorio involuntario según legislación autonómica", ""],
+  ["Ley 8/2021", "Apoyos a la capacidad jurídica en lugar de incapacitación", ""],
+  ["Detectar", "Violencia de género y maltrato → parte de lesiones (016)", "ojo"]
+ ] }
+];
+
+function renderChuleta(filter=""){
+  const f = filter.trim().toLowerCase();
+  const list = CHULETA.filter(c => !f || JSON.stringify(c).toLowerCase().includes(f));
+  $("#chJump").innerHTML = list.map(c=>`<a href="#${c.id}" style="border-color:${CATS[c.cat].c}">${esc(c.t)}</a>`).join("");
+  $("#chuleta").innerHTML = list.length ? list.map(c=>{
+    const rows = c.rows.map(([lb, v, cls])=>{
+      const body = Array.isArray(v) ? `<ul>${v.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>` : (v.startsWith("<table") ? v : esc(v));
+      return lb ? `<div class="ch-row"><span class="lb ${cls}">${esc(lb)}</span><div>${body}</div></div>` : `<div>${body}</div>`;
+    }).join("");
+    const links = (c.link?[`<button class="btn" data-goto-case="${c.link}">Criterios DSM →</button>`]:[])
+      .concat([...(c.tools||[]),...(c.extraTools||[])].map(id=>`<button class="btn" data-goto-tool="${id}">${esc(TOOLS.find(t=>t.id===id).t)}</button>`));
+    return `<article class="ch-card" id="${c.id}" style="border-top-color:${CATS[c.cat].c}"><h2>${esc(c.t)}<span class="cat">${CATS[c.cat].n}</span></h2>${rows}${links.length?`<div class="ch-links">${links.join("")}</div>`:""}</article>`;
+  }).join("") : `<p style="color:var(--muted)">Sin resultados</p>`;
+}
+
+/* ============ DATOS: POSOLOGÍA (chuletario de farmacología psiquiátrica) ============ */
+// Bloques: {tb:[cabecera, ...filas]} tabla · {ul:[...], h:"título"} lista · {alta:"..."} · {warn:"..."} · {info:"..."} · {p:"..."}
+// [F] = contrastado directamente con la fuente en el documento original
+const POSO = [
+{ id:"p-reglas", n:"0", t:"Reglas rápidas", cat:"urgencia", b:[
+  { ul:["Empezar bajo, subir despacio. Ancianos/frágiles: 1/2 dosis inicial (evitar benzodiacepinas y paroxetina; Beers/STOPP)",
+        "Antes de prescribir: ECG (QTc), K, Mg, función renal y hepática, embarazo si procede, lista completa de fármacos",
+        "QTc >500 ms o aumento >60 ms: evitar/retirar haloperidol, citalopram, ziprasidona, etc.",
+        "Al alta: receta para pocos días/semana (no dar cajas grandes en riesgo suicida), cita con psiquiatría/ambulatorio en 7 días, plan de seguridad"] }
+ ]},
+{ id:"p-agitacion", n:"1", t:"Agitación psicomotriz (tranquilización rápida)", cat:"urgencia", link:"agitacion", tools:["rass","qtc"],
+  intro:"Primero desescalada verbal y causa orgánica. Preferir vía oral si el paciente coopera. [F] CADIME 2018.", b:[
+  { tb:[["Fármaco","Dosis","Máx. / notas"],
+    ["Lorazepam VO/SL","1-2 mg; repetir a 1 h","Máx. 6-8 mg/día. Elección en no psicótico, abstinencia, drogas estimulantes. Evitar si insuficiencia respiratoria"],
+    ["Olanzapina VO/bucodispersable","5-10 mg","Máx. 20 mg/día (VO+IM). Ancianos 2,5-5 mg"],
+    ["Olanzapina IM","5-10 mg (ancianos 2,5-5)","Máx. 20 mg/día total. NO asociar con BZD parenteral ni otro antipsicótico IM (depresión cardiorrespiratoria). Esperar 2 h para repetir. Pulso y FR hasta 4 h [F]"],
+    ["Haloperidol IM","5 mg (ancianos 0,5-2 mg)","Máx. 18 mg/día IM según CADIME. Evitar si cardiopatía o QT largo. ECG. Esperar 30 min [F]"],
+    ["Diazepam IM / IV lento","2-10 mg (ancianos 2-5)","Máx. 20 mg/día. IM de absorción errática; IV lento si hace falta [F]"],
+    ["Midazolam IM","5-7,5 mg","Sedación rápida, solo con vigilancia y material de reanimación"],
+    ["Biperideno IM/IV","5 mg","Si distonía aguda. Repetir a los 30 min si precisa"]] },
+  { warn:"<b>Monitorizar tras IM:</b> conciencia, TA, FC, FR, Tª, SatO₂ continua si dormido. Flumazenilo 200 mcg IV si FR <10/min por benzodiacepina (máx. 1 mg). Material de RCP disponible. [F]" },
+  { alta:"<b>Alta/ingreso:</b> la tranquilización es puntual; el tratamiento de base depende del diagnóstico. No se da al alta lorazepam/haloperidol «por si acaso» salvo indicación concreta." }
+ ]},
+{ id:"p-psicosis", n:"2", t:"Psicosis aguda / esquizofrenia", cat:"psicosis", link:"esquizo", tools:["qtc"], b:[
+  { tb:[["Fármaco","Inicio","Habitual","Máx.","Cautelas"],
+    ["Risperidona VO","1-2 mg/día","2-6 mg/día","16 mg (en práctica 6-8)","Hiperprolactinemia, extrapiramidalismo, hipotensión ortostática. Ancianos/demencia: 0,25-0,5 mg"],
+    ["Olanzapina VO","5-10 mg/día","10-20 mg/día","20 mg","Síndrome metabólico, sedación, aumento de peso. Controlar peso, glucosa, lípidos"],
+    ["Aripiprazol","10-15 mg/día","10-30 mg/día","30 mg","Acatisia, insomnio. Poco efecto metabólico. Interacciones CYP2D6/3A4"],
+    ["Paliperidona VO","3-6 mg/día","6-9 mg/día","12 mg","Ajustar en insuficiencia renal. Hiperprolactinemia"],
+    ["Quetiapina","50 mg, subir en 4-5 días","400-750 mg/día","800 mg","Sedación, hipotensión, QT. Útil si insomnio/ánimo"],
+    ["Haloperidol VO","2-5 mg/día","5-10 mg/día","20 mg","Extrapiramidalismo, QT. Segunda línea en primer episodio"],
+    ["Clozapina","12,5 mg/día","200-450 mg/día","900 mg","Solo psiquiatría, resistente (2 fallos). Ver abajo"]] },
+  { alta:"<b>Alta (primer episodio, sin ingreso):</b> un solo antipsicótico a dosis baja-media (p. ej. risperidona 2-4 mg/noche, olanzapina 10 mg/noche o aripiprazol 10-15 mg), revisión en 1 semana y controles de peso, glucosa y lípidos. Mantener al menos 1-2 años tras el primer episodio. Mala adherencia: valorar inyectable de larga duración (paliperidona palmitato, aripiprazol, risperidona) por psiquiatría." },
+  { h:"Clozapina: no iniciar en urgencias", ul:["Hemograma (neutrófilos) semanal 18 semanas, luego mensual. Neutrófilos <1.500/mm³: no iniciar; si caen durante el tratamiento, parar y consultar",
+    "Miocarditis (primeras semanas): troponina, PCR. Estreñimiento grave, sialorrea, convulsiones",
+    "Si ya la toma y falta >48 h: no reiniciar a dosis plena, consultar a su psiquiatra. Fumar baja el nivel; dejar de fumar lo sube (toxicidad)"] }
+ ]},
+{ id:"p-mania", n:"3", t:"Manía / trastorno bipolar", cat:"afectivo", link:"mania", tools:["litio"], b:[
+  { tb:[["Fase","Fármaco y dosis","Notas"],
+    ["Manía aguda","Olanzapina 10-20 mg/día, risperidona 2-6 mg, quetiapina 400-800 mg, aripiprazol 15-30 mg, haloperidol 5-10 mg. Añadir lorazepam 1-2 mg si agitación","NICE: antipsicótico primero; si ya toma antidepresivo, valorar retirarlo [F]"],
+    ["Añadido / alternativa","Litio o valproato (ver abajo)","Valproato no en mujeres en edad fértil (teratógeno) salvo programa de prevención de embarazo"],
+    ["Mantenimiento","Litio, o valproato, u olanzapina/quetiapina/aripiprazol","Mantener el que fue eficaz en la fase aguda. Lamotrigina para prevención depresiva (titulación lenta: 25 mg 2 sem → 50 mg 2 sem → 100-200 mg)"]] },
+  { h:"Litio (carbonato, comprimidos 400 mg liberación prolongada)", ul:[
+    "Dosis habitual 1-4 comprimidos/día. Litemias 0,7-1,2 mEq/L; rango terapéutico 0,5-1,2; mínima eficaz 0,5-0,8; toxicidad >1,5 [F] ficha técnica Plenur",
+    "NICE: objetivo 0,6-0,8 mmol/L si es la primera vez; 0,8-1,0 si recaída previa con niveles bajos [F]",
+    "Litemia 12 h tras la última dosis: semanal al inicio y 1 semana tras cada cambio; luego cada 3 meses el primer año, después cada 6 (cada 3 si ≥0,8, ancianos o riesgo). Ficha técnica: cada 1-2 meses cuando estable [F]",
+    "Antes de empezar: creatinina/FG, TSH, calcio, ECG, hemograma, embarazo. Cada 6 meses: TSH, calcio, creatinina",
+    "Suben el litio: AINE, IECA/ARA-II, tiazidas, diuréticos, deshidratación, dieta sin sal. No dar AINE al alta",
+    "Intoxicación: temblor grueso, vómitos, diarrea, ataxia, confusión, disartria → parar litio, suero salino, sin diuréticos, el carbón activo no sirve. Diálisis si litemia grave o clínica neurológica/renal [F]",
+    "No suspender de golpe: bajar en al menos 4 semanas [F]"] },
+  { h:"Valproato (ácido valproico)", ul:[
+    "Manía: 20-30 mg/kg/día (inicio 500-750 mg/día, subir en 3-5 días hasta 1.500-2.000 mg/día). Valproatemia 50-100 mcg/mL",
+    "Controles: hemograma, plaquetas, perfil hepático, amilasa si dolor abdominal, peso. Contraindicado en embarazo/mujer fértil sin prevención",
+    "Interacción: duplica el nivel de lamotrigina (reducir esta a la mitad)"] },
+  { alta:"<b>Alta tras manía (leve, sin ingreso):</b> p. ej. olanzapina 10 mg/noche o quetiapina 400 mg + litio según psiquiatría; retirar antidepresivos; cita en 48-72 h. En manía grave suele ser ingreso." }
+ ]},
+{ id:"p-depresion", n:"4", t:"Depresión mayor", cat:"afectivo", link:"edm", tools:["phq9"], b:[
+  { tb:[["Fármaco","Inicio","Habitual","Máx.","Cautelas"],
+    ["Sertralina","50 mg/día","50-150","200","Primera línea. GI, disfunción sexual. Segura en cardiopatía"],
+    ["Escitalopram","10 mg","10-20","20 (ancianos 10)","QT dosis-dependiente"],
+    ["Citalopram","20 mg","20-40","40 (>65 años: 20)","QT. Evitar si QTc largo"],
+    ["Fluoxetina","20 mg","20-40","60-80","Vida media larga, inhibe CYP2D6"],
+    ["Paroxetina","20 mg","20-40","50","Anticolinérgica, discontinuación; evitar en ancianos y embarazo"],
+    ["Venlafaxina XR","75 mg","75-225","225 (375 hospital)","Sube la TA. Discontinuación intensa. Peligrosa en sobredosis"],
+    ["Duloxetina","30-60 mg","60-120","120","Útil en dolor/fibromialgia. Hepatotoxicidad, TA"],
+    ["Mirtazapina","15 mg noche","15-45","45","Insomnio, apetito; aumenta peso. A dosis bajas, más sedante"],
+    ["Vortioxetina","10 mg","10-20","20","Menor disfunción sexual. Náuseas. Coste"],
+    ["Bupropión","150 mg","150-300","300-450","Baja el umbral convulsivo: no en bulimia, epilepsia ni abstinencia alcohólica"]] },
+  { ul:["Efecto a las 2-4 semanas; reevaluar a las 4 semanas. Mantener 6-12 meses tras remisión",
+    "<25 años: riesgo suicida inicial, seguimiento estrecho las primeras semanas",
+    "Descartar bipolaridad (euforia previa) antes de dar antidepresivo",
+    "Sd. serotoninérgico: no asociar ISRS con tramadol, linezolid, IMAO ni triptanes sin vigilancia",
+    "Hiponatremia por ISRS en ancianos: sodio a la semana 2"] },
+  { warn:"<b>Depresión grave con psicosis:</b> antidepresivo + antipsicótico (p. ej. sertralina + olanzapina/quetiapina); valorar TEC. Ingreso." },
+  { alta:"<b>Alta (depresión moderada, riesgo bajo):</b> sertralina 50 mg (o escitalopram 10 mg) + lorazepam 0,5-1 mg solo 1-2 semanas si ansiedad intensa o insomnio; cita en 7 días; envase corto." }
+ ]},
+{ id:"p-suicida", n:"5", t:"Riesgo suicida", cat:"urgencia", link:"suicida", tools:["cssrs"], b:[
+  { ul:["Ningún fármaco «trata» el riesgo agudo: tratar el trastorno de base, restringir medios, vigilancia, familia",
+    "Litio: efecto antisuicida en bipolar. Clozapina en esquizofrenia con riesgo suicida (psiquiatría)",
+    "Sobreingesta: valoración somática primero (paracetamol, benzodiacepinas, tricíclicos, litio, salicilatos)",
+    "Al alta, si se da medicación: pautas cortas (3-7 días), sin tricíclicos ni litio en cantidad, sin acumular benzodiacepinas. Entregar a un familiar"] },
+  { info:"<b>Servicio de Información Toxicológica:</b> <a href='tel:915620420'>91 562 04 20</a> (24 h)" },
+  { warn:"<b>Alto riesgo con plan e intención:</b> no alta; derivar a valoración psiquiátrica/ingreso." }
+ ]},
+{ id:"p-ansiedad", n:"6", t:"Ansiedad / crisis de pánico", cat:"ansiedad", link:"panico", tools:["gad7","bzd"], b:[
+  { tb:[["Situación","Fármaco","Notas"],
+    ["Crisis aguda","Lorazepam 0,5-1 mg VO/SL o diazepam 5 mg VO. Repetir a los 30-60 min si no cede (máx. 4 mg de lorazepam en urgencias)","Calmar, respiración, descartar orgánico (tiroides, arritmia, TEP, feocromocitoma, hipoglucemia, tóxicos)"],
+    ["Tratamiento sostenido","Sertralina 25 mg 1 semana y luego 50-100 mg; escitalopram 5 mg → 10-20; paroxetina 10 mg → 20-40","Empezar a mitad de dosis (empeoramiento transitorio)"],
+    ["Alta","ISRS + BZD en pauta corta (lorazepam 0,5-1 mg/8-12 h, máx. 2 semanas)","Pregabalina 75-150 mg/12 h (hasta 300 mg/12 h) como alternativa. Dependencia con BZD; avisar de la conducción"]] },
+  { p:"Hidroxizina 25 mg: opción sin riesgo de dependencia (QT; precaución en ancianos). Propranolol 10-40 mg si síntomas somáticos de ansiedad de rendimiento." }
+ ]},
+{ id:"p-insomnio", n:"7", t:"Insomnio", cat:"organico", b:[
+  { tb:[["Fármaco","Dosis","Notas"],
+    ["Higiene del sueño","Primera medida","Revisar cafeína, alcohol, tóxicos, depresión, apnea"],
+    ["Lorazepam / lormetazepam","0,5-1 mg / 0,5-1 mg noche","Máx. 2-4 semanas. Dependencia, caídas en ancianos"],
+    ["Zolpidem","5-10 mg (ancianos 5)","Máx. 4 semanas. Conductas complejas durante el sueño"],
+    ["Trazodona","25-100 mg noche","Fuera de ficha para insomnio. Hipotensión, priapismo"],
+    ["Mirtazapina","7,5-15 mg","Si depresión asociada"],
+    ["Quetiapina","25-50 mg","Fuera de ficha. Metabólico, QT. Útil con psicosis/bipolar"],
+    ["Melatonina LP","2 mg","≥55 años (en ficha). Segura"],
+    ["Clometiazol","192-384 mg","Periodos cortos, dependencia; cautela en ancianos"]] }
+ ]},
+{ id:"p-abstinencia", n:"8", t:"Abstinencia y delirium", cat:"sustancias", link:"oh", tools:["ciwa","cam"], b:[
+  { h:"Alcohol: prevención y tratamiento de la abstinencia", ul:[
+    "Tiamina 100-300 mg IM/IV ANTES de glucosa (Wernicke); después 100 mg/día VO. Reponer Mg, K, fosfato",
+    "Diazepam 10-20 mg VO cada 1-2 h hasta sedación ligera (carga) o pauta fija 10 mg/6-8 h reduciendo 25 %/día. Hepatopatía o anciano: lorazepam 1-2 mg/6-8 h u oxazepam",
+    "Clometiazol 2-3 cápsulas de 192 mg (hospital, vigilado) como alternativa; nunca con alcohol",
+    "Haloperidol 2-5 mg solo si alucinaciones persistentes pese a BZD (baja el umbral convulsivo)",
+    "Delirium tremens (48-96 h): fiebre, taquicardia, alucinaciones, desorientación → ingreso, constantes, sueros, glucemia"] },
+  { alta:"<b>Alta:</b> solo abstinencia leve (CIWA-Ar <10) con apoyo. Diazepam 5-10 mg/8 h 3-5 días en descenso; tiamina; derivar a unidad de conductas adictivas. Deshabituación (naltrexona 50 mg, acamprosato 666 mg/8 h) por especialista." },
+  { h:"Opiáceos / benzodiacepinas", ul:[
+    "Opiáceos: clonidina 0,15 mg/8 h, loperamida, metoclopramida, AINE. Metadona/buprenorfina dentro de programa",
+    "Benzodiacepinas: descenso gradual (10-25 % cada 1-2 semanas); la parada brusca provoca convulsiones. Cambiar a diazepam equivalente"] },
+  { h:"Delirium (no por abstinencia)", ul:[
+    "Tratar la causa (infección, fármacos, retención, dolor, deshidratación, hipoxia). Medidas no farmacológicas primero",
+    "Agitación peligrosa: haloperidol 0,5-1 mg VO/IM (repetible a 30-60 min; máx. 3-5 mg/día en ancianos) con ECG",
+    "Alternativa: quetiapina 12,5-25 mg. Evitar BZD salvo abstinencia de alcohol o de BZD",
+    "Parkinson / cuerpos de Lewy: quetiapina o clozapina a dosis bajas, NO haloperidol"] }
+ ]},
+{ id:"p-graves", n:"9", t:"Cuadros graves por fármacos", cat:"urgencia", link:"sns_snm", tools:["hunter"], b:[
+  { tb:[["Cuadro","Claves","Manejo inicial"],
+    ["Sd. neuroléptico maligno","Rigidez en tubo de plomo, fiebre, disautonomía, CK alta, leucocitosis; días tras iniciar/subir antipsicótico","Suspender antipsicótico, ingreso (UCI si grave), hidratación, enfriar, BZD; bromocriptina/dantroleno por especialista. CK, función renal, iones"],
+    ["Sd. serotoninérgico","Clonus, hiperreflexia, temblor, diarrea, fiebre; horas tras añadir serotoninérgico","Suspender serotoninérgicos, BZD, hidratación, enfriar; ciproheptadina 12 mg y luego 2 mg/2 h si moderado-grave"],
+    ["Distonía aguda","Espasmo de cuello/ojos tras antipsicótico","Biperideno 5 mg IM/IV (o 2-4 mg VO) y reducir antipsicótico. Alta con biperideno 2 mg/12 h unos días si necesario"],
+    ["Acatisia","Inquietud interna con aripiprazol/haloperidol","Bajar dosis, propranolol 10-20 mg/8 h o mirtazapina 15 mg"],
+    ["Intoxicación por litio","Temblor, vómitos, ataxia; litemia >1,5","Ver bloque de litio (manía)"]] }
+ ]},
+{ id:"p-alta", n:"10", t:"Resumen: tratamiento al alta por cuadro", cat:"urgencia", b:[
+  { tb:[["Cuadro","Propuesta de alta (ajustar a protocolo)","Seguimiento"],
+    ["Primer episodio psicótico sin riesgo","Risperidona 2 mg/noche u olanzapina 10 mg/noche; lorazepam 1 mg puntual 1 semana","Psiquiatría en 7 días. Peso, glucosa, lípidos, ECG"],
+    ["Hipomanía / manía leve","Olanzapina 10 mg o quetiapina 300-400 mg noche; retirar antidepresivo","Psiquiatría 48-72 h. Litio/valproato lo decide psiquiatría"],
+    ["Depresión moderada sin riesgo","Sertralina 50 mg o escitalopram 10 mg (mañana). Mirtazapina 15 mg si insomnio/anorexia","7 días, luego a las 2-4 semanas. Sodio en ancianos"],
+    ["Ansiedad / pánico","ISRS a mitad de dosis + lorazepam 0,5 mg hasta 2 semanas","Atención primaria en 2 semanas"],
+    ["Insomnio","Higiene; lormetazepam 1 mg o melatonina 2 mg, máx. 2-4 semanas","Reevaluar a las 2 semanas"],
+    ["Abstinencia alcohólica leve","Diazepam 5-10 mg/8 h descendente 5 días, tiamina 100 mg/día","CAS / unidad de adicciones"],
+    ["Crisis de agitación resuelta","Sin tratamiento extra salvo el de base","Revaloración en 24-72 h"],
+    ["Riesgo suicida bajo tras valoración","Tratar trastorno de base; pauta de 3-7 días; entregar a un familiar","Psiquiatría 48-72 h. Plan de seguridad. 024 / 112"]] }
+ ]},
+{ id:"p-fuentes", n:"", t:"Fuentes del chuletario", cat:"urgencia", b:[
+  { ul:["[F] Ficha técnica Plenur 400 mg (carbonato de litio), CIMA-AEMPS",
+        "[F] CADIME 2018. Algoritmo de tranquilización rápida en adultos",
+        "[F] NICE CG185. Trastorno bipolar",
+        "[F] Ministerio de Justicia: teléfono de urgencias toxicológicas",
+        "Resto de dosis (antidepresivos, antipsicóticos orales, ansiolíticos, hipnóticos, abstinencia, síndromes): conocimiento clínico general, no contrastado fuente por fuente. Verificar en cima.aemps.es y protocolo del hospital"] }
+ ]}
+];
+
+/* ============ DATOS: INGRESO / FARMATOOLS (órdenes por cuadro) ============ */
+const INGRESO_BASE = [
+  ["Datos","Servicio/planta, motivo, diagnóstico de presunción, alergias, peso, situación legal (voluntario / involuntario)"],
+  ["Dieta","Tipo (basal, blanda, diabética, hipocalórica/progresiva, sin cubiertos metálicos si riesgo…), líquidos, restricciones"],
+  ["Actividad","Reposo en cama / deambulación libre / acompañada. Salidas: sin salidas, solo con personal, con familiar, libres"],
+  ["Observación","General (cada 15-30 min) o continua 1:1. Precauciones: suicidio, fuga, agitación, caídas, crisis"],
+  ["Constantes","TA, FC, FR, Tª, SatO₂, glucemia: frecuencia y cuándo avisar"],
+  ["Tratamiento","Pauta fija + rescate (agitación, insomnio, ansiedad). Suspender fármacos implicados. Tiamina/hidratación si procede"],
+  ["Pruebas","Analítica y ECG pendientes, y controles posteriores (niveles, CK, iones, peso)"],
+  ["Avisar si","Fiebre, rigidez, TAS <90 o >180, FC >120 o <50, SatO₂ <92 %, agitación no controlada, intento de fuga, sedación excesiva"],
+  ["Legal","Involuntario: art. 763 LEC, comunicar al juzgado en 24 h. Contención mecánica: orden médica, registro, vigilancia y revisión periódica"]
+];
+const INGRESO = [
+{ id:"i-mania", n:"1", t:"Manía / episodio maníaco grave", cat:"afectivo", link:"mania", poso:"p-mania", o:[
+  ["Indicación","Psicosis, agresividad, riesgo para sí o terceros, conductas de riesgo graves, falta de conciencia de enfermedad, sin soporte"],
+  ["Dieta","Basal. Si no para quieto: alimentos para llevar en la mano, hidratación, suplementos calóricos (gasto alto)"],
+  ["Actividad","Deambulación en la unidad. Ambiente poco estimulante, limitar visitas y estímulos. Fomentar el sueño"],
+  ["Salidas","Sin salidas al inicio; después escalonadas con acompañante según evolución. Legal: valorar involuntario"],
+  ["Constantes","Cada turno (8 h). Cada 4 h si sedación parenteral o antipsicótico IM. Peso semanal. Glucemia si olanzapina/quetiapina"],
+  ["Tratamiento","Antipsicótico (olanzapina, risperidona, quetiapina, aripiprazol) ± estabilizador (litio o valproato). BZD para sueño/agitación. Suspender antidepresivos y estimulantes"],
+  ["Pruebas","Al ingreso: hemograma, bioquímica, función tiroidea, hepática y renal, tóxicos en orina, ECG, test de embarazo. Antes de litio: creatinina, TSH, calcio, ECG. Litemia a los 5-7 días (0,6-1,0 mEq/L; 12 h tras la última dosis). Valproato: niveles, hepático, plaquetas"],
+  ["Precauciones","Riesgo de fuga y agresión. Vigilar gasto económico/conductas sexuales. Riesgo suicida en estados mixtos"]] },
+{ id:"i-psicosis", n:"2", t:"Psicosis aguda / esquizofrenia (1.er brote o descompensación)", cat:"psicosis", link:"esquizo", poso:"p-psicosis", o:[
+  ["Indicación","Riesgo auto/heteroagresivo, desorganización grave, rechazo de alimento o tratamiento, alucinaciones imperativas, sin soporte. Primer brote: descartar causa orgánica primero"],
+  ["Dieta","Basal. Si delirio de envenenamiento: respetar y ofrecer envasados. Control de peso si antipsicótico metabólico"],
+  ["Actividad","Deambulación en la unidad, ambiente tranquilo, pocos estímulos"],
+  ["Salidas","Sin salidas inicialmente; luego acompañadas según adherencia y síntomas"],
+  ["Constantes","Cada turno; cada 4 h tras IM/sedación. Vigilar rigidez, fiebre (SNM), distonía aguda, QT"],
+  ["Tratamiento","Antipsicótico oral preferente (olanzapina, risperidona, aripiprazol, amisulprida; clozapina si resistente, no en urgencias). Rescate: lorazepam. Si no acepta oral: IM (haloperidol + biperideno, olanzapina IM, aripiprazol IM) o depot según su historia"],
+  ["Pruebas","Hemograma, bioquímica, glucosa, perfil lipídico, TSH, hepático, tóxicos, VIH/lúes según caso, ECG (QTc). TC/RM en primer brote o signos focales. Prolactina basal opcional. Control metabólico a las 4-12 semanas"],
+  ["Precauciones","Fuga y heteroagresión. Aislar de estímulos. Contención mecánica solo si fracasan desescalada y sedación, con registro"]] },
+{ id:"i-depresion", n:"3", t:"Depresión grave (con riesgo suicida o psicótica)", cat:"afectivo", link:"edm", poso:"p-depresion", o:[
+  ["Indicación","Ideación suicida con plan o intento reciente, síntomas psicóticos, rechazo de ingesta, deterioro funcional grave, sin soporte"],
+  ["Dieta","Basal; control de ingesta en cada comida (anotar). Si rechaza la ingesta: avisar y valorar sueros/vigilancia de iones"],
+  ["Actividad","Deambulación en planta. Fomentar levantarse, aseo y actividad. Evitar encamamiento prolongado"],
+  ["Salidas","Sin salidas al inicio; después acompañadas, nunca solo hasta valorar el riesgo. Restringir ventanas, objetos cortantes, cinturones y cordones"],
+  ["Constantes","Cada turno. Más frecuentes si ingesta baja o deshidratación"],
+  ["Tratamiento","ISRS/IRSN (sertralina, escitalopram, venlafaxina) ± mirtazapina si insomnio/anorexia. Depresión psicótica: antidepresivo + antipsicótico. TEC si riesgo vital, rechazo de ingesta, catatonía o psicosis (con el adjunto). BZD corta para ansiedad/insomnio, sin abusar"],
+  ["Pruebas","Hemograma, bioquímica, iones, TSH, B12, folato, vitamina D, glucosa, tóxicos, ECG. Antes de TEC: valoración anestésica"],
+  ["Precauciones","Observación según riesgo (ver cuadro 4). Cuidado con la mejoría súbita: el riesgo puede subir al recuperar la energía antes que el ánimo"]] },
+{ id:"i-suicida", n:"4", t:"Riesgo suicida alto / intento de suicidio", cat:"urgencia", link:"suicida", poso:"p-suicida", o:[
+  ["Indicación","Plan estructurado con intencionalidad y acceso a medios, intento reciente grave, desesperanza, sin soporte. Primero valoración y estabilidad somática (intoxicación, heridas)"],
+  ["Dieta","Basal. Si ingesta tóxica o ayuno: seguir la indicación del médico de guardia/UCI hasta el alta somática"],
+  ["Actividad","Deambulación en la unidad. Cama solo si motivo somático. No dejar solo nunca"],
+  ["Salidas","Ninguna hasta valoración por psiquiatría; luego solo con personal"],
+  ["Observación","Continua 1:1 (a la vista, también en el baño) si riesgo inminente. Riesgo alto no inminente: cada 15 min. Registrar"],
+  ["Constantes","Según tóxico: cada 1-4 h las primeras horas. Glucemia, Glasgow, SatO₂. ECG si fármacos cardiotóxicos"],
+  ["Tratamiento","Tratar el cuadro de fondo. Retirar la medicación de la habitación; dar dosis una a una y comprobar la toma. Ansiolítico puntual. Antídotos según tóxico (paracetamol: N-acetilcisteína; BZD: flumazenilo solo con cuidado)"],
+  ["Pruebas","Paracetamol y salicilatos a las 4 h, tóxicos, gasometría, iones, función renal y hepática, ECG, test de embarazo. Niveles seriados de fármaco si procede"],
+  ["Precauciones","Registro de pertenencias, retirar objetos peligrosos, habitación cerca del control de enfermería. Plan de seguridad al alta, 024 / 112"]] },
+{ id:"i-agitacion", n:"5", t:"Agitación psicomotriz grave", cat:"urgencia", link:"agitacion", poso:"p-agitacion", o:[
+  ["Indicación","No controlada con desescalada verbal ni medicación oral; riesgo para sí, otros o el equipo. Después ingresa según la causa de fondo"],
+  ["Dieta","Absoluta mientras haya sedación profunda o vía aérea en riesgo; después basal progresiva"],
+  ["Actividad","Habitación tranquila, pocos estímulos, sin objetos peligrosos. Si contención mecánica: en cama, decúbito supino con cabecera a 30º"],
+  ["Salidas","Ninguna"],
+  ["Constantes","Antes y después de la sedación. Con contención o sedación IM/IV: cada 15 min la primera hora, luego cada 30-60 min (FC, TA, FR, SatO₂, nivel de sedación) mientras dure"],
+  ["Tratamiento","1.º desescalada verbal. 2.º oral: olanzapina 5-10 mg o lorazepam 1-2 mg o risperidona 1-2 mg. 3.º IM: haloperidol 5 mg + biperideno 5 mg, olanzapina 10 mg IM (no con BZD IM a la vez), midazolam IM; en alcohol/BZD preferir BZD. Evitar sobrecarga si se sospecha intoxicación"],
+  ["Pruebas","Glucemia capilar ya. Después analítica, tóxicos, ECG (QTc), CK si contención prolongada"],
+  ["Precauciones","Contención mecánica: orden médica, motivo, hora de inicio, revisión cada 30-60 min, registro, retirada en cuanto se pueda. Riesgo de rabdomiólisis, TVP, broncoaspiración"]] },
+{ id:"i-catatonia", n:"6", t:"Catatonía", cat:"psicosis", link:"catatonia", o:[
+  ["Indicación","Mutismo, estupor, negativismo, posturas, rigidez, rechazo de ingesta. Urgencia: descartar SNM y causa orgánica"],
+  ["Dieta","Supervisada, ayudar a comer. Si no ingiere: sueroterapia y vigilancia de iones; valorar SNG"],
+  ["Actividad","Movilización pasiva y cambios posturales cada 2-4 h. Medias o HBPM por riesgo de TVP"],
+  ["Salidas","Ninguna"],
+  ["Constantes","Cada 4 h (incluye Tª y diuresis). Cada 1-2 h si fiebre o inestabilidad. Balance hídrico"],
+  ["Tratamiento","Test con lorazepam 1-2 mg IV/IM. Si responde: lorazepam pautado (ir aumentando). TEC si no responde o catatonía maligna. Evitar antipsicóticos hasta descartar SNM"],
+  ["Pruebas","CK, hemograma, iones, hierro sérico, función renal y hepática, tóxicos, ECG, EEG y neuroimagen. Considerar anticuerpos anti-NMDA / LCR si sospecha de encefalitis"],
+  ["Precauciones","Riesgo de úlceras, TVP, deshidratación, aspiración. Catatonía maligna (fiebre, rigidez, inestabilidad): UCI/medicina"]] },
+{ id:"i-tca", n:"7", t:"Trastorno de la conducta alimentaria grave", cat:"tca", link:"anorexia", o:[
+  ["Indicación","IMC <15 (<13 en adolescentes), FC <40, TAS <90, Tª <35,5, hipopotasemia, hipofosfatemia, síncope, QTc prolongado, pérdida de peso rápida, riesgo suicida"],
+  ["Dieta","Supervisada, aporte calórico progresivo (iniciar bajo, p. ej. ~1000-1500 kcal, y subir según protocolo). Vigilar vómitos, purgas y ejercicio a escondidas. Comer acompañada"],
+  ["Actividad","Reposo relativo o en cama si inestable. Sin ejercicio. No ir sola al baño tras las comidas (1 h)"],
+  ["Salidas","Ninguna al inicio; dependen del peso y la adherencia según protocolo"],
+  ["Constantes","Cada 4-6 h al inicio (TA tumbada y de pie, FC, Tª). Peso diario en ayunas, en ropa interior. Balance hídrico y glucemia"],
+  ["Tratamiento","Tiamina antes de realimentar. Suplementar K, P, Mg según niveles. Multivitamínico. Realimentación lenta. Psicofármacos solo si comorbilidad"],
+  ["Pruebas","Iones, fósforo, magnesio, calcio, glucosa, función renal y hepática, hemograma, ECG. Fósforo, K y Mg diarios los primeros 3-7 días"],
+  ["Precauciones","Síndrome de realimentación (edemas, arritmias, hipofosfatemia). Riesgo de fuga y de manipular el peso. Parenteral o SNG si rechazo y riesgo vital"]] },
+{ id:"i-oh", n:"8", t:"Abstinencia alcohólica grave / delirium tremens", cat:"sustancias", link:"oh", poso:"p-abstinencia", o:[
+  ["Indicación","Temblor intenso, alucinaciones, desorientación, fiebre, crisis, CIWA-Ar >15-20, antecedentes de DT/crisis. Ingreso en medicina o UCI según gravedad"],
+  ["Dieta","Absoluta si vómitos o somnolencia; después blanda y rica en hidratos. Hidratación IV"],
+  ["Actividad","Reposo relativo en cama con barandillas, habitación tranquila y luminosa, acompañamiento. Prevenir caídas"],
+  ["Salidas","Ninguna"],
+  ["Constantes","Cada 1-2 h al inicio (TA, FC, Tª, SatO₂, glucemia), luego cada 4-6 h. CIWA-Ar cada 1-4 h"],
+  ["Tratamiento","Tiamina 100-300 mg IM/IV ANTES de glucosa. Hidratación, corregir K/Mg/P. BZD: diazepam o clorazepato; lorazepam si hepatopatía o anciano. Si alucinaciones: añadir haloperidol a la BZD. Vitaminas B, ácido fólico. Crisis: BZD"],
+  ["Pruebas","Hemograma, glucemia, iones, Mg, P, función hepática, coagulación, amilasa, gasometría, CK, etanol y tóxicos, ECG. Rx tórax si fiebre. Iones cada 12-24 h"],
+  ["Precauciones","Riesgo de crisis, arritmias, broncoaspiración, hipoglucemia, Wernicke. Duración habitual 3-7 días"]] },
+{ id:"i-snm", n:"9", t:"Síndrome neuroléptico maligno / serotoninérgico", cat:"urgencia", link:"sns_snm", poso:"p-graves", o:[
+  ["Indicación","Siempre medicina o UCI, no planta de psiquiatría. Retirar el fármaco causante"],
+  ["Regla rápida","Clonus, hiperreflexia, midriasis, inicio en horas = serotoninérgico. Rigidez en tubo de plomo, hiporreflexia, inicio en días = SNM"],
+  ["Dieta","Absoluta si alteración de la conciencia; hidratación IV abundante"],
+  ["Actividad","Reposo en cama, movilización y profilaxis de TVP. Enfriamiento externo si hipertermia"],
+  ["Constantes","Cada 15-30 min las primeras horas si inestable (monitor continuo en UCI). Tª central, TA, FC, diuresis"],
+  ["Tto SNM","Suspender antipsicótico. Soporte, hidratación, enfriamiento. BZD. Dantroleno o bromocriptina si grave (UCI). Evitar reintroducir antipsicótico pronto"],
+  ["Tto serotoninérgico","Suspender serotoninérgicos. BZD. Ciproheptadina si moderado-grave. Enfriamiento, sedación. Sin antipiréticos (no es fiebre por set-point)"],
+  ["Pruebas","CK seriada cada 6-12 h, mioglobina, función renal, iones, calcio, gasometría, hemograma, transaminasas, coagulación, ECG, orina. Descartar infección (hemocultivos, LCR si dudas)"],
+  ["Precauciones","Rabdomiólisis, insuficiencia renal, CID, arritmias. Vigilar al reintroducir fármacos"]] },
+{ id:"i-delirium", n:"10", t:"Delirium (causa orgánica)", cat:"organico", link:"delirium", o:[
+  ["Indicación","Alteración aguda y fluctuante de la atención y la conciencia. Es de medicina, no de psiquiatría: tratar la causa (infección, fármacos, metabólico, retención de orina, dolor)"],
+  ["Dieta","Según la causa; asegurar hidratación e ingesta; gafas y audífonos"],
+  ["Actividad","Movilización precoz, ritmo día-noche, acompañamiento, luz, orientación. Evitar contenciones y sondas"],
+  ["Salidas","Ninguna"],
+  ["Constantes","Cada 4-6 h (más si inestable), glucemia, diuresis, saturación"],
+  ["Tratamiento","Tratar la causa. Agitación peligrosa: haloperidol a dosis bajas (0,5-1 mg) o quetiapina. Evitar BZD salvo abstinencia de alcohol o BZD. Revisar anticolinérgicos"],
+  ["Pruebas","Hemograma, bioquímica, glucosa, iones, Ca, función renal y hepática, TSH, B12, orina, ECG, gasometría, Rx tórax, TC craneal si focalidad o caída"],
+  ["Precauciones","Riesgo de caídas, aspiración, escaras. El hipoactivo es el más infradiagnosticado y de peor pronóstico"]] }
+];
+const OBSERVACION = {
+  intro:"Estancia habitual de horas hasta 24 h. Orden estándar: dieta basal, reposo relativo, sin salidas del área, constantes al ingreso y cada 4-6 h, reevaluación psiquiátrica al terminar el efecto (tóxico/sedación), alta con plan o ingreso si no mejora.",
+  rows:[
+    ["Intoxicación etílica aguda","Dieta absoluta si vómitos. Constantes y glucemia cada 1-2 h, tiamina, hidratación, decúbito lateral si sedado","Alta: sobrio, orientado, deambula, sin riesgo. Ingreso: Glasgow bajo, crisis, TCE"],
+    ["Intoxicación por drogas (cocaína, anfetaminas, cannabis, éxtasis)","Monitorizar FC, TA, Tª; ECG; CK; BZD si agitación. Hidratación","Alta tras desaparecer síntomas y psicosis. Ingreso si psicosis persistente, hipertermia, dolor torácico"],
+    ["Crisis de ansiedad / pánico","Constantes, ECG si dolor torácico, descartar orgánico. Respiración, BZD corta puntual","Alta con plan y seguimiento por su médico"],
+    ["Ideación suicida sin plan ni intencionalidad","Sala tranquila, vigilancia, evaluar protectores y soporte. Sin objetos peligrosos","Alta con familia, plan de seguridad y cita en 24-72 h. Ingreso si el riesgo sube o no hay soporte"],
+    ["Intento de suicidio con tóxicos (ya estable)","Esperar niveles/tiempos del tóxico, observación 1:1, constantes cada 1-4 h","Valoración psiquiátrica obligatoria antes del alta"],
+    ["Agitación ya resuelta con sedación","Constantes cada 30-60 min tras sedación, nivel de conciencia, vía aérea, no dejar solo","Reevaluar al despertar. Alta o ingreso según la causa"],
+    ["Reacción de ajuste / crisis situacional","Entrevista, soporte, hipnótico corto 1-3 noches si precisa","Alta con cita en salud mental/AP"],
+    ["Primer episodio psicótico leve o dudoso","Descartar orgánico, tóxicos, TC si indicado. Observación hasta valoración por psiquiatría","Ingreso si psicosis franca o riesgo; si no, alta con seguimiento intensivo"],
+    ["Abstinencia leve (alcohol / BZD)","CIWA-Ar cada 2-4 h, tiamina, hidratación, BZD pautada corta","Alta con CIWA <10 y apoyo; ingreso si la puntuación sube"],
+    ["Distonía aguda por antipsicótico","Biperideno 5 mg IM/IV, constantes. Descartar SNM si fiebre o rigidez","Alta con anticolinérgico oral 3-5 días y ajuste del antipsicótico"],
+    ["Síncope o conversión / síntomas funcionales","ECG, constantes, exploración neurológica básica, glucemia. Excluir causa orgánica","Alta con explicación y seguimiento"]],
+  final:"Siempre antes del alta de observación: constantes normales, sin riesgo inminente, soporte familiar, medicación y cita pautadas, 024 (conducta suicida) y 112 / 061. Tu adjunto tiene la última palabra sobre el destino."
+};
+
+const fmt = s => esc(s).replace(/\[F\]/g, '<span class="src" title="Contrastado con la fuente">F</span>');
+const fmtHTML = s => s.replace(/\[F\]/g, '<span class="src" title="Contrastado con la fuente">F</span>');
+const matchQ = (obj, q) => !q || JSON.stringify(obj).toLowerCase().includes(q);
+const toolBtns = ids => (ids||[]).map(id=>`<button class="btn" data-goto-tool="${id}">${esc(TOOLS.find(t=>t.id===id).t)}</button>`).join("");
+
+function renderPoso(filter=""){
+  const q = filter.trim().toLowerCase();
+  const list = POSO.filter(p=>matchQ(p,q));
+  $("#posJump").innerHTML = list.map(p=>`<a href="#${p.id}" style="border-color:${CATS[p.cat].c}">${p.n?p.n+". ":""}${esc(p.t)}</a>`).join("");
+  $("#poso").innerHTML = list.length ? list.map(p=>{
+    const body = p.b.map(b=>{
+      if (b.tb){
+        const rows = q ? [b.tb[0], ...b.tb.slice(1).filter(r=>r.join(" ").toLowerCase().includes(q))] : b.tb;
+        const use = rows.length>1 ? rows : b.tb;
+        return `<div class="twrap"><table class="t"><tr>${use[0].map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${use.slice(1).map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+      }
+      if (b.ul) return `${b.h?`<h4>${esc(b.h)}</h4>`:""}<ul>${b.ul.map(x=>`<li>${fmt(x)}</li>`).join("")}</ul>`;
+      if (b.alta) return `<div class="box alta">${fmtHTML(b.alta)}</div>`;
+      if (b.warn) return `<div class="box warn">${fmtHTML(b.warn)}</div>`;
+      if (b.info) return `<div class="box info">${fmtHTML(b.info)}</div>`;
+      if (b.p) return `<p style="font-size:.9rem;margin:8px 0 0">${fmt(b.p)}</p>`;
+      return "";
+    }).join("");
+    const ing = INGRESO.find(i=>i.poso===p.id);
+    const acts = (p.link?`<button class="btn" data-goto-case="${p.link}">Criterios</button>`:"") + (ing?`<button class="btn" data-goto-ing="${ing.id}">Órdenes de ingreso</button>`:"") + toolBtns(p.tools);
+    return `<article class="pcard" id="${p.id}" style="border-left-color:${CATS[p.cat].c}"><h2>${p.n?`<span class="num">${p.n}</span>`:""}${esc(p.t)}</h2>${p.intro?`<p class="intro">${fmt(p.intro)}</p>`:""}${body}${acts?`<div class="ch-links">${acts}</div>`:""}</article>`;
+  }).join("") : `<p style="color:var(--muted)">Sin resultados</p>`;
+}
+
+function ordersText(i){
+  return `ÓRDENES DE INGRESO · ${i.t.toUpperCase()}\n` + i.o.filter(([k])=>k!=="Indicación" && k!=="Regla rápida").map(([k,v])=>`${k.toUpperCase()}: ${v}`).join("\n") +
+    `\nAVISAR SI: ${INGRESO_BASE.find(b=>b[0]==="Avisar si")[1]}`;
+}
+function ordersGrid(rows){
+  return `<div class="orders">${rows.map(([k,v])=>`<div class="k ${k==="Indicación"?"ind":/^Tto|Tratamiento/.test(k)?"tto":""}">${esc(k)}</div><div>${fmt(v)}</div>`).join("")}</div>`;
+}
+function renderIngreso(filter=""){
+  const q = filter.trim().toLowerCase();
+  const list = INGRESO.filter(i=>matchQ(i,q));
+  const showBase = matchQ(INGRESO_BASE,q), showObs = matchQ(OBSERVACION,q);
+  $("#ingJump").innerHTML = (showBase?`<a href="#i-base">Plantilla base</a>`:"") + list.map(i=>`<a href="#${i.id}" style="border-color:${CATS[i.cat].c}">${i.n}. ${esc(i.t)}</a>`).join("") + (showObs?`<a href="#i-obs">Observación de urgencias</a>`:"");
+  let html = "";
+  if (showBase) html += `<article class="pcard" id="i-base"><h2>Plantilla base de órdenes de ingreso<span class="act"><button class="btn primary" data-copy="base">Copiar</button></span></h2><p class="intro">Orden de los apartados en Farmatools. Dosis y pautas orientativas: confirmar con protocolo, ficha técnica y adjunto.</p>${ordersGrid(INGRESO_BASE)}</article>`;
+  html += list.map(i=>{
+    const acts = (i.link?`<button class="btn" data-goto-case="${i.link}">Criterios</button>`:"") + (i.poso?`<button class="btn" data-goto-poso="${i.poso}">Posología</button>`:"");
+    return `<article class="pcard" id="${i.id}" style="border-left-color:${CATS[i.cat].c}"><h2><span class="num">${i.n}</span>${esc(i.t)}<span class="act"><button class="btn primary" data-copy="${i.id}">Copiar órdenes</button></span></h2>${ordersGrid(i.o)}${acts?`<div class="ch-links">${acts}</div>`:""}</article>`;
+  }).join("");
+  if (showObs) html += `<article class="pcard" id="i-obs"><h2>Se quedan en observación de urgencias</h2><p class="intro">${esc(OBSERVACION.intro)}</p>
+    <div class="twrap"><table class="t"><tr><th>Cuadro</th><th>Qué ordenar y vigilar</th><th>Alta / paso a ingreso</th></tr>${OBSERVACION.rows.filter(r=>!q||r.join(" ").toLowerCase().includes(q)||matchQ(OBSERVACION.intro,q)).map(r=>`<tr>${r.map(c=>`<td style="white-space:normal">${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>
+    <div class="box alta">${esc(OBSERVACION.final)}</div></article>`;
+  $("#ingreso").innerHTML = html || `<p style="color:var(--muted)">Sin resultados</p>`;
+}
+function copyText(txt){
+  const done = ()=>{ const t=document.createElement("div"); t.className="toast"; t.textContent="Órdenes copiadas: pégalas en Farmatools"; document.body.appendChild(t); setTimeout(()=>t.remove(),1800); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, ()=>fallback());
+  else fallback();
+  function fallback(){ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); done(); }catch(e){} ta.remove(); }
+}
+function jumpTo(tab, id, renderFn, inputId){
+  $("#"+inputId).value=""; renderFn(); setTab(tab);
+  const el=document.getElementById(id); if (!el) return;
+  el.scrollIntoView({block:"start"}); el.classList.add("flashy"); el.style.boxShadow="0 0 0 3px var(--accent)"; setTimeout(()=>el.style.boxShadow="",1500);
+}
+
+/* ============ UTILIDADES ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* ============ CASOS ============ */
+const caseState = {}; // id -> {blockIdx: Set}
+let currentCase = store.get("up-case", CASES[0].id);
+if (!CASES.find(c=>c.id===currentCase)) currentCase = CASES[0].id;
+
+function renderNav(filter=""){
+  const f = filter.trim().toLowerCase();
+  const match = c => !f || JSON.stringify(c).toLowerCase().includes(f);
+  let html = "";
+  Object.keys(CATS).forEach(cat => {
+    const list = CASES.filter(c => c.cat===cat && match(c));
+    if (!list.length) return;
+    html += `<div class="grp">${CATS[cat].n}</div>` + list.map(c =>
+      `<button class="nav-item ${c.id===currentCase?"on":""}" data-case="${c.id}"><span class="dot" style="background:${CATS[cat].c}"></span>${esc(c.t)}</button>`).join("");
+  });
+  $("#nav").innerHTML = html || `<p style="color:var(--muted);padding:6px">Sin resultados</p>`;
+  $("#pick").innerHTML = Object.keys(CATS).map(cat =>
+    `<optgroup label="${CATS[cat].n}">` + CASES.filter(c=>c.cat===cat).map(c=>`<option value="${c.id}" ${c.id===currentCase?"selected":""}>${esc(c.t)}</option>`).join("") + `</optgroup>`).join("");
+}
+
+function blockMin(c, b, st){
+  if (!b.minRule) return b.min;
+  const ref = c.blocks.findIndex(x=>x.k===b.minRule.block);
+  const s = st[ref] || new Set();
+  const onlyIt = s.has(b.minRule.item) && (!b.minRule.alone || s.size===1);
+  return onlyIt ? b.minRule.then : b.min;
+}
+function blockDone(c, b, i, st){
+  const s = st[i] || new Set();
+  if (!b.items) return s.has(0);
+  if (b.info) return false;
+  if (b.orItem !== undefined && s.has(b.orItem)) return true;
+  const n = [...s].filter(x => x !== b.orItem).length;
+  if (b.req && !b.req.some(x=>s.has(x))) return false;
+  return n >= blockMin(c,b,st);
+}
+
+function renderCase(){
+  const c = CASES.find(x=>x.id===currentCase);
+  const st = caseState[c.id] || (caseState[c.id] = {});
+  const cat = CATS[c.cat];
+  const diag = (c.blocks||[]).filter(b=>!b.info);
+  let status = "";
+  if (diag.length){
+    const done = c.blocks.map((b,i)=>b.info?null:blockDone(c,b,i,st)).filter(x=>x!==null);
+    const nOk = done.filter(Boolean).length;
+    status = nOk===done.length ? `<span class="status ok">✓ Cumple criterios</span>` : `<span class="status no">${nOk}/${done.length} criterios</span>`;
+  }
+  const blocks = (c.blocks||[]).map((b,i)=>{
+    const s = st[i] || new Set();
+    const done = blockDone(c,b,i,st);
+    if (!b.items){
+      return `<div class="block ${done?"done":""}"><label class="crit single block-h" style="cursor:pointer"><span class="k">${b.k}</span><span class="bt" style="font-weight:500">${esc(b.t)}</span><input type="checkbox" data-b="${i}" data-i="0" ${s.has(0)?"checked":""}></label></div>`;
+    }
+    const min = b.info ? null : blockMin(c,b,st);
+    const n = [...s].filter(x=>x!==b.orItem).length;
+    const cnt = b.info ? `${s.size}/${b.items.length}` : (b.orItem!==undefined && s.has(b.orItem) ? "✓ basta 1" : `${n}/${min}${b.req?" · req.":""}`);
+    return `<div class="block ${done?"done":""}"><div class="block-h"><span class="k">${b.k}</span><span class="bt">${esc(b.t)}</span><span class="cnt">${cnt}</span></div>` +
+      b.items.map((it,j)=>`<label class="crit"><input type="checkbox" data-b="${i}" data-i="${j}" ${s.has(j)?"checked":""}><span>${esc(it)}${b.req&&b.req.includes(j)?'<span class="req">nuclear</span>':""}</span></label>`).join("") + `</div>`;
+  }).join("");
+  const sec = (title, arr, cls="") => arr && arr.length ? `<div class="sec ${cls}"><h3>${title}</h3><ul>${arr.map(x=>`<li>${x}</li>`).join("")}</ul></div>` : "";
+  const ch = CHULETA.find(x=>x.link===c.id);
+  const pz = POSO.find(x=>x.link===c.id), ig = INGRESO.find(x=>x.link===c.id);
+  const toolLinks = (pz?`<button class="btn" data-goto-poso="${pz.id}">Posología →</button>`:"") + (ig?`<button class="btn" data-goto-ing="${ig.id}">Ingreso →</button>`:"") + (ch?`<button class="btn" data-goto-ch="${ch.id}">Chuleta →</button>`:"") + (c.tools||[]).map(id=>{ const t=TOOLS.find(x=>x.id===id); return `<button class="btn" data-goto-tool="${id}">${esc(t.t)} →</button>`; }).join("");
+
+  $("#case").innerHTML = `<div class="card">
+    <div class="case-head"><div style="flex:1;min-width:240px"><span class="chip" style="background:${cat.c}">${cat.n}</span><h1 style="margin-top:6px">${esc(c.t)}</h1></div>${status}</div>
+    <div class="flash">${esc(c.flash)}</div>
+    ${c.alert?`<div class="alerts"><b>⚠ Alarma / no olvidar</b><ul>${c.alert.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>`:""}
+    ${blocks}
+    ${c.notes?`<div style="margin-top:12px">${c.notes.map(n=>`<div style="margin-top:8px">${n}</div>`).join("")}</div>`:""}
+    <div class="cols">
+      ${c.spec?`<div class="sec"><h3>Especificadores / tipos</h3><p>${esc(c.spec)}</p></div>`:""}
+      ${sec("Diagnóstico diferencial", c.dd)}
+      ${sec("Manejo en urgencias", c.mx)}
+      ${c.example?`<div class="sec"><h3>Ejemplo</h3><p>${esc(c.example)}</p></div>`:""}
+      ${c.dsm5?`<div class="sec dsm5"><h3>Qué cambia en DSM-5</h3><p>${esc(c.dsm5)}</p></div>`:""}
+    </div>
+    <div class="row-actions">${toolLinks}${diag.length||c.blocks?`<button class="btn" id="resetCase">Limpiar</button>`:""}</div>
+  </div>`;
+}
+
+$("#case").addEventListener("change", e=>{
+  const t = e.target; if (t.dataset.b===undefined) return;
+  const st = caseState[currentCase];
+  const b = +t.dataset.b, i = +t.dataset.i;
+  st[b] = st[b] || new Set();
+  t.checked ? st[b].add(i) : st[b].delete(i);
+  renderCase();
+});
+$("#case").addEventListener("click", e=>{
+  if (e.target.id==="resetCase"){ caseState[currentCase] = {}; renderCase(); }
+  const g = e.target.dataset.gotoTool; if (g) openTool(g);
+  if (e.target.dataset.gotoCh) openChuleta(e.target.dataset.gotoCh);
+});
+function openCase(id){ currentCase=id; store.set("up-case",id); renderNav($("#q").value); renderCase(); window.scrollTo({top:0}); }
+$("#nav").addEventListener("click", e=>{ const b=e.target.closest("[data-case]"); if (b) openCase(b.dataset.case); });
+$("#pick").addEventListener("change", e=>openCase(e.target.value));
+$("#q").addEventListener("input", e=>renderNav(e.target.value));
+
+/* ============ HERRAMIENTAS ============ */
+const toolState = {};
+let currentTool = TOOLS[0].id;
+
+function renderToolChips(){
+  $("#toolChips").innerHTML = TOOLS.map(t=>`<button data-tool="${t.id}" class="${t.id===currentTool?"on":""}">${esc(t.t)}</button>`).join("");
+}
+function itemsOf(t){ return t.items.map(it => typeof it==="string" ? { q:it, o:t.opts } : it); }
+
+function renderTool(){
+  const t = TOOLS.find(x=>x.id===currentTool);
+  let body = "";
+  if (t.custom==="qtc") body = qtcHTML();
+  else if (t.custom==="bzd") body = bzdHTML();
+  else if (t.custom==="litio") body = litioHTML();
+  else {
+    const st = toolState[t.id] || (toolState[t.id] = { a:{}, sex:"h" });
+    const its = itemsOf(t);
+    body = (t.sex?`<div class="tool-item"><div class="tool-q">Sexo</div><div class="seg">${[["h","Hombre"],["m","Mujer"]].map(([v,l])=>`<button data-sex="${v}" class="${st.sex===v?"on":""}">${l}</button>`).join("")}</div></div>`:"") +
+      its.map((it,i)=>`<div class="tool-item"><div class="tool-q"><span class="n">${its.length>1?(i+1)+".":""}</span>${esc(it.q)}</div>${it.h?`<div class="tool-hint">${esc(it.h)}</div>`:""}
+        <div class="seg">${it.o.map(([v,l])=>`<button data-q="${i}" data-v="${v}" class="${st.a[i]===v?"on":""}">${esc(l)}</button>`).join("")}</div></div>`).join("");
+    const answered = Object.keys(st.a).length;
+    const vals = its.map((_,i)=> st.a[i] ?? (t.defaultZero?0:undefined));
+    const complete = t.defaultZero || answered===its.length;
+    const score = vals.reduce((s,v)=>s+(v||0),0);
+    const res = complete ? t.interp(score, vals, st.sex) : r("na", `Faltan ${its.length-answered} de ${its.length} ítems`);
+    body += `<div class="result">${t.noScore?"":`<div class="score">${score}<small> / ${t.max}</small></div>`}<div class="verdict ${res.lvl}">${res.text}</div><button class="btn" id="resetTool">Limpiar</button></div>`;
+  }
+  $("#tool").innerHTML = `<div class="card"><h1 style="margin:0;font-size:1.3rem">${esc(t.t)}</h1><p style="margin:2px 0 12px;color:var(--muted)">${esc(t.sub)}</p>${body}</div>`;
+  if (t.custom==="qtc") calcQTc();
+}
+
+function qtcHTML(){
+  return `<div class="qtc">
+    <label>QT medido (ms)<input type="number" id="qt" inputmode="numeric" placeholder="p. ej. 400"></label>
+    <label>Frecuencia cardiaca (lpm)<input type="number" id="fc" inputmode="numeric" placeholder="p. ej. 75"></label>
+    <label>Sexo<select id="qsex"><option value="h">Hombre</option><option value="m">Mujer</option></select></label>
+  </div>
+  <div class="result"><div class="score" id="qtcB">—</div><div class="score" id="qtcF" style="font-size:1.2rem">—</div><div class="verdict na" id="qtcV">Introduce QT y FC</div></div>
+  <p style="font-size:.84rem;color:var(--muted);margin-top:24px">Bazett sobrecorrige con FC >90 e infracorrige con FC <60: en esos casos usa Fridericia. Normal &lt;450 ms (H) / &lt;460 ms (M). Prolongado &gt;450 (H) / &gt;470 (M). ≥500 ms o aumento &gt;60 ms: alto riesgo de torsade de pointes. Fármacos de riesgo: haloperidol IV, citalopram/escitalopram, quetiapina, ziprasidona, metadona, tricíclicos.</p>`;
+}
+function calcQTc(){
+  const qt = +$("#qt")?.value, fc = +$("#fc")?.value, sx = $("#qsex")?.value;
+  if (!qt || !fc){ return; }
+  const rr = 60/fc, b = Math.round(qt/Math.sqrt(rr)), f = Math.round(qt/Math.cbrt(rr));
+  const ref = (fc>90||fc<60) ? f : b;
+  $("#qtcB").innerHTML = `${b}<small> ms Bazett</small>`;
+  $("#qtcF").innerHTML = `${f}<small> ms Fridericia</small>`;
+  const lim = sx==="m"?470:450, nor = sx==="m"?460:450;
+  const v = $("#qtcV");
+  const [lvl, txt] = ref>=500 ? ["bad","≥500 ms: alto riesgo de arritmia · evitar fármacos que alarguen QT, corregir K/Mg"]
+    : ref>lim ? ["warn","QTc prolongado: precaución con antipsicóticos y citalopram/escitalopram"]
+    : ref>=nor ? ["warn","QTc límite"] : ["ok","QTc normal"];
+  v.className = "verdict "+lvl; v.textContent = txt + ` (referencia: ${fc>90||fc<60?"Fridericia":"Bazett"})`;
+}
+function bzdHTML(){
+  const rows = [["Diazepam","10 mg","Larga (>24 h)","Abstinencia alcohólica; evitar en hepatopatía grave y ancianos"],["Clorazepato","15 mg","Larga","Ansiedad; abstinencia"],["Clonazepam","0,5 mg","Larga","Pánico; antiepiléptico"],["Lorazepam","1-2 mg","Intermedia","Agitación, catatonía; de elección en hepatopatía y ancianos (sin metabolitos activos)"],["Lormetazepam","1-2 mg","Intermedia","Hipnótico"],["Bromazepam","3-6 mg","Intermedia","Ansiedad"],["Alprazolam","0,5-1 mg","Corta","Pánico; alto potencial de dependencia y rebote"],["Midazolam","5-7,5 mg","Ultracorta","Sedación IM en agitación"]];
+  return `<table class="t"><tr><th>Fármaco</th><th>≈ Diazepam 10 mg</th><th>Vida media</th><th>Uso / clave</th></tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>
+  <p style="font-size:.84rem;color:var(--muted)">Equivalencias aproximadas; varían entre fuentes. Retirada: reducir 5-10 % de la dosis cada 1-2 semanas (más lento si uso prolongado). Sobredosis: flumazenilo con precaución (riesgo de convulsiones en dependientes o coingesta de tricíclicos).</p>`;
+}
+function litioHTML(){
+  return `<table class="t"><tr><th>Litemia (mEq/L)</th><th>Significado</th></tr>
+  <tr><td>0,6-1,0</td><td>Rango terapéutico de mantenimiento (0,8-1,2 en fase aguda según protocolo). Extraer 12 h tras la última dosis</td></tr>
+  <tr><td>1,5-2,5</td><td>Toxicidad leve-moderada: temblor grueso, vómitos, diarrea, ataxia, disartria, somnolencia</td></tr>
+  <tr><td>&gt;2,5</td><td>Toxicidad grave: confusión, mioclonías, convulsiones, arritmias, coma → valorar hemodiálisis</td></tr></table>
+  <p style="font-size:.88rem"><b>Precipitantes:</b> AINE, IECA/ARA-II, tiazidas, deshidratación, dieta sin sal, vómitos/diarrea, insuficiencia renal.<br><b>Controles:</b> función renal, TSH, calcio, ECG.<br><b>Tratamiento de la intoxicación:</b> suspender, sueroterapia, evitar carbón activado (no adsorbe litio), nefrología si grave.</p>`;
+}
+
+$("#toolChips").addEventListener("click", e=>{ const b=e.target.closest("[data-tool]"); if (b) openTool(b.dataset.tool, true); });
+$("#tool").addEventListener("click", e=>{
+  const t = TOOLS.find(x=>x.id===currentTool), st = toolState[currentTool];
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id==="resetTool"){ toolState[currentTool] = { a:{}, sex:"h" }; renderTool(); return; }
+  if (b.dataset.sex){ st.sex = b.dataset.sex; renderTool(); return; }
+  if (b.dataset.q!==undefined){
+    const q=+b.dataset.q, v=+b.dataset.v;
+    if (st.a[q]===v) delete st.a[q]; else st.a[q]=v;
+    renderTool();
+  }
+});
+$("#tool").addEventListener("input", e=>{ if (["qt","fc","qsex"].includes(e.target.id)) calcQTc(); });
+function openTool(id, keepTab){ currentTool=id; renderToolChips(); renderTool(); if (!keepTab) setTab("tools"); }
+
+/* ============ CHECKLISTS ============ */
+const clState = { apps: store.get("up-apps", {}) };
+function renderChecklists(){
+  $("#checklists").innerHTML = CHECKLISTS.map(cl=>{
+    const st = clState[cl.id] || (clState[cl.id] = {});
+    const all = cl.groups.flatMap((g,gi)=>g.items.map((_,ii)=>gi+"-"+ii));
+    const done = all.filter(k=>st[k]).length;
+    return `<div class="card" style="margin:0"><div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;font-size:1.1rem;flex:1">${esc(cl.t)}</h2><span style="font-size:.85rem;color:var(--muted)">${done}/${all.length}</span><button class="btn" data-clreset="${cl.id}">Limpiar</button></div>
+      <div class="prog"><i style="width:${done/all.length*100}%"></i></div>
+      ${cl.persist?'<p style="font-size:.78rem;color:var(--muted);margin:0">Se guarda en este navegador</p>':'<p style="font-size:.78rem;color:var(--muted);margin:0">No se guarda: se borra al recargar</p>'}
+      ${cl.groups.map((g,gi)=>`<div class="cl-group">${esc(g.g)}</div>`+g.items.map(([t,d,href],ii)=>{
+        const k=gi+"-"+ii;
+        const link = href ? (href.startsWith("#tool:") ? ` <a href="#" data-goto-tool="${href.slice(6)}">abrir</a>` : ` <a href="${href}" target="_blank" rel="noopener">abrir ↗</a>`) : "";
+        return `<label class="cl-item ${st[k]?"checked":""}"><input type="checkbox" data-cl="${cl.id}" data-k="${k}" ${st[k]?"checked":""}><span><span class="cl-t">${esc(t)}</span>${link}${d?`<div class="cl-d">${esc(d)}</div>`:""}</span></label>`;
+      }).join("")).join("")}</div>`;
+  }).join("");
+}
+$("#checklists").addEventListener("change", e=>{
+  const t=e.target; if (!t.dataset.cl) return;
+  const st = clState[t.dataset.cl];
+  if (t.checked) st[t.dataset.k]=1; else delete st[t.dataset.k];
+  if (CHECKLISTS.find(c=>c.id===t.dataset.cl).persist) store.set("up-"+t.dataset.cl, st);
+  renderChecklists();
+});
+$("#checklists").addEventListener("click", e=>{
+  const r0 = e.target.dataset.clreset;
+  if (r0){ clState[r0]={}; if (CHECKLISTS.find(c=>c.id===r0).persist) store.set("up-"+r0,{}); renderChecklists(); }
+  const g = e.target.dataset.gotoTool; if (g){ e.preventDefault(); openTool(g); }
+});
+
+/* ============ PESTAÑAS Y TEMA ============ */
+function setTab(name){
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on", b.dataset.tab===name));
+  ["chuleta","casos","poso","ingreso","tools","check"].forEach(n=>$("#tab-"+n).classList.toggle("hidden", n!==name));
+  window.scrollTo({top:0});
+}
+document.querySelector(".tabs").addEventListener("click", e=>{ const b=e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
+const savedTheme = store.get("up-theme", null);
+if (savedTheme) document.documentElement.dataset.theme = savedTheme;
+$("#theme").addEventListener("click", ()=>{
+  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  store.set("up-theme", document.documentElement.dataset.theme);
+});
+
+renderChuleta(); renderPoso(); renderIngreso(); renderNav(); renderCase(); renderToolChips(); renderTool(); renderChecklists();
+$("#chq").addEventListener("input", e=>renderChuleta(e.target.value));
+$("#posq").addEventListener("input", e=>renderPoso(e.target.value));
+$("#ingq").addEventListener("input", e=>renderIngreso(e.target.value));
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.gotoPoso) jumpTo("poso", b.dataset.gotoPoso, renderPoso, "posq");
+  if (b.dataset.gotoIng) jumpTo("ingreso", b.dataset.gotoIng, renderIngreso, "ingq");
+  if (b.dataset.copy) copyText(b.dataset.copy==="base" ? "ÓRDENES DE INGRESO (plantilla)\n"+INGRESO_BASE.map(([k,v])=>k.toUpperCase()+": "+v).join("\n") : ordersText(INGRESO.find(i=>i.id===b.dataset.copy)));
+  if (b.dataset.gotoCase && !b.closest("#tab-chuleta")){ setTab("casos"); openCase(b.dataset.gotoCase); }
+  if (b.dataset.gotoTool && b.closest("#tab-poso, #tab-ingreso")) openTool(b.dataset.gotoTool);
+});
+$("#tab-chuleta").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.gotoCase){ setTab("casos"); openCase(b.dataset.gotoCase); }
+  if (b.dataset.gotoTool) openTool(b.dataset.gotoTool);
+});
+function openChuleta(id){
+  $("#chq").value=""; renderChuleta(); setTab("chuleta");
+  const el = document.getElementById(id); if (!el) return;
+  el.scrollIntoView({block:"start"}); el.classList.add("flashy"); setTimeout(()=>el.classList.remove("flashy"),1500);
+}
+</script>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
